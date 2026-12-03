@@ -8,21 +8,25 @@ Let Z/r act on the cycle C_{2r} by rotating it through two vertices. Frick
 map C_{2r}^{*k} → R^d collapses a Z/r-orbit once 2k − 1 ≥ (r − 1)d. Both ask whether the affine
 conclusion holds when r has at least two distinct prime divisors.
 
-**Result.** For every r divisible by 6, every d ≥ 1 and every k with
+**Result.** For every r divisible by 6 or by 10, every d ≥ 1 and every k with
 ⌈((r − 1)d + 1)/2⌉ ≤ k ≤ rd/2, there is an affine map C_{2r}^{*k} → R^d with integer vertex labels
-that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by 6.
+that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by 6 or by 10.
 
-The base case r = 6, d = 1, k = 3 is an explicit table of 36 small integers. The general case
-follows from a Fourier lift and a coordinate join. This construction leaves the cases r = 2p for
-primes p ≥ 5 and r = pq for distinct odd primes (for example r = 10 and r = 15) unresolved.
+The base cases are explicit integer tables: r = 6, d = 1, k = 3 (36 small integers) and
+r = 10, d = 1, k = 5 (100 integers, |label| ≤ 100). The general case follows from a Fourier lift
+and a coordinate join. The cases r = 2p for primes p ≥ 7 and r = pq for distinct odd primes (for
+example r = 14 and r = 15) remain open.
 
 ## Files
 
-- `paper.tex`, `paper.pdf`: the note (4 pages).
-- `verify.py`: exact check of the base case. Pure Python, no dependencies, under a second.
+- `paper.tex`, `paper.pdf`: the note (5 pages).
+- `verify.py`: exact check of the r = 6 base case. Pure Python, no dependencies, under a second.
+- `verify10.py`: exact check of the r = 10 base case. Pure Python, no dependencies; about
+  10 seconds on 6 cores (optional argument: number of worker processes).
 
 ```
 python verify.py
+python verify10.py
 ```
 
 For each of the 1728 maximal faces of C_12 * C_12 * C_12, the script builds the 5 × 6 integer
@@ -30,6 +34,10 @@ matrix of Fourier coordinates of the face's vertices. It checks that the signed 
 have both strict signs, so 0 is not in the convex hull of the columns. It checks the small table
 from the paper and a larger certificate found earlier by randomised search, plus three random
 labellings as negative controls, which must fail somewhere. Expected output ends with `PASS`.
+
+`verify10.py` does the same for r = 10 directly on the difference vectors D(v) in Z^9 (9 × 10
+matrices). Rotating all edges together is a symmetry, so it checks the 2 · 20^4 = 320,000 faces
+whose first edge starts at 0 or 1, plus one random labelling as a negative control.
 
 ## AI disclosure
 
@@ -40,4 +48,4 @@ for it.
 
 ## Licence
 
-Paper (paper.tex, paper.pdf): CC BY 4.0. Code (verify.py): MIT.
+Paper (paper.tex, paper.pdf): CC BY 4.0. Code (verify.py, verify10.py): MIT.

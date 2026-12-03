@@ -18,20 +18,20 @@
 
 \begin{document}
 \begin{abstract}
-Let $\Z/r$ act on the cycle $C_{2r}$ by rotation through two vertices. Frick (2017) and Blagojevi\'c, Frick and Sadovek (2026) show that for prime $r$ every continuous map $C_{2r}^{*k}\to\R^d$ collapses a $\Z/r$-orbit to a point once $2k-1\ge(r-1)d$. Both ask whether the affine conclusion holds when $r$ has at least two distinct prime divisors. We show that the affine analogue fails whenever $6\mid r$: for every such $r$, every $d\ge1$ and every $k$ with $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$ there is an affine map $C_{2r}^{*k}\to\R^d$, with integer vertex labels, that collapses no $\Z/r$-orbit. The base case $r=6$, $d=1$, $k=3$ is an explicit labelling checked by a short exact computation; the general case follows by a Fourier lift and a coordinate join. We also note the upper bound $k\ge(r-1)d+1$, beyond which every affine map collapses an orbit, for all $r$.
+Let $\Z/r$ act on the cycle $C_{2r}$ by rotation through two vertices. Frick (2017) and Blagojevi\'c, Frick and Sadovek (2026) show that for prime $r$ every continuous map $C_{2r}^{*k}\to\R^d$ collapses a $\Z/r$-orbit to a point once $2k-1\ge(r-1)d$. Both ask whether the affine conclusion holds when $r$ has at least two distinct prime divisors. We show that the affine analogue fails whenever $6\mid r$ or $10\mid r$: for every such $r$, every $d\ge1$ and every $k$ with $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$ there is an affine map $C_{2r}^{*k}\to\R^d$, with integer vertex labels, that collapses no $\Z/r$-orbit. The base cases $r=6$, $k=3$ and $r=10$, $k=5$ (both with $d=1$) are explicit integer labellings checked by short exact computations; the general case follows by a Fourier lift and a coordinate join. We also note the upper bound $k\ge(r-1)d+1$, beyond which every affine map collapses an orbit, for all $r$.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 For a prime $r$, the Bourgin--Yang type theorem of \cite[Thm.~9.7]{BFS} says that every continuous map from the $r$-fold deleted join $[r]^{*(n+1)}$ to $\R^d$ collapses some $\Z/r$-orbit to one point once $n\ge(r-1)d$. For composite $r\ge4$, continuous counterexamples exist at $n=(r-1)d$ for $d\ge3$ by \"Ozaydin's equivariant-map construction \cite{Oz}, as stated in \cite[Thm.~9.8]{BFS}. For $r$ with at least two distinct prime divisors, Basu and Ghosh \cite{BG} give counterexamples for every $n,d\ge1$. In the affine category, collapse is forced for every $r\ge2$ when $n\ge(r-1)d$ \cite[Thm.~4.2]{F17}, \cite[Thm.~9.5]{BFS}.
 
-Frick \cite[\S4]{F17} and \cite[\S9.1]{BFS} also consider the subcomplex $C_{2r}^{*k}\subset[r]^{*(n+1)}$, $n+1=2k$, where $C_{2r}$ is the cycle on $2r$ vertices and a generator $t$ of $\Z/r$ rotates it by two vertices. Since $C_{2r}^{*k}\cong S^{2k-1}$ is $(n-1)$-connected, continuous maps $C_{2r}^{*k}\to\R^d$ collapse an orbit for prime $r$ and $n\ge(r-1)d$. Both papers ask whether the affine analogue holds for multiplicities $r$ with at least two distinct prime divisors; \cite{BFS} lists it as an open problem. We answer it negatively for all $r$ divisible by $6$.
+Frick \cite[\S4]{F17} and \cite[\S9.1]{BFS} also consider the subcomplex $C_{2r}^{*k}\subset[r]^{*(n+1)}$, $n+1=2k$, where $C_{2r}$ is the cycle on $2r$ vertices and a generator $t$ of $\Z/r$ rotates it by two vertices. Since $C_{2r}^{*k}\cong S^{2k-1}$ is $(n-1)$-connected, continuous maps $C_{2r}^{*k}\to\R^d$ collapse an orbit for prime $r$ and $n\ge(r-1)d$. Both papers ask whether the affine analogue holds for multiplicities $r$ with at least two distinct prime divisors; \cite{BFS} lists it as an open problem. We answer it negatively for all $r$ divisible by $6$ or by $10$.
 
 \begin{theorem}\label{thm:main}
-Let $6\mid r$, $d\ge1$, and $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$ (so $n=2k-1\ge(r-1)d$). There is an affine map $f:C_{2r}^{*k}\to\R^d$ with integer vertex labels that collapses no $\Z/r$-orbit.
+Let $6\mid r$ or $10\mid r$, $d\ge1$, and $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$ (so $n=2k-1\ge(r-1)d$). There is an affine map $f:C_{2r}^{*k}\to\R^d$ with integer vertex labels that collapses no $\Z/r$-orbit.
 \end{theorem}
 
-The base case $r=6$, $d=1$, $k=3$ (Theorem~\ref{thm:six}) is an explicit table of $36$ small integers, certified by an exact signed-minor computation over the $1728$ maximal faces. The lift to $r=6m$ (Theorem~\ref{thm:lift}) adds one cosine cycle for each Fourier frequency the seed does not reach.
+The base case $r=6$, $d=1$, $k=3$ (Theorem~\ref{thm:six}) is an explicit table of $36$ small integers, certified by an exact signed-minor computation over the $1728$ maximal faces. The base case $r=10$, $d=1$, $k=5$ (Theorem~\ref{thm:ten}) is a table of $100$ integers of absolute value at most $100$, certified the same way over $320{,}000$ face representatives. The lift to $r=sm$, $s\in\{6,10\}$ (Theorem~\ref{thm:lift}), adds one cosine cycle for each Fourier frequency the seed does not reach.
 
 \section{Setup and the face criterion}
 Let $C_{2r}$ be the cycle with vertices $j\in\Z_{2r}$ and edges $\{j,j+1\}$, and let $C_{2r}^{*k}$ be the join of $k$ copies, with vertices $(c,j)$, $1\le c\le k$. The generator $t$ acts on each factor by $j\mapsto j+2$; this is a free $\Z/r$-action. The maximal faces $s$ consist of one edge from each cycle and have $2k$ vertices. An \emph{affine map} $f:C_{2r}^{*k}\to\R^d$ is given by arbitrary vertex labels $f(v)\in\R^d$, extended affinely over each face. It \emph{collapses an orbit} if $f(x)=f(tx)=\dots=f(t^{r-1}x)$ for some point $x$.
@@ -83,18 +83,51 @@ are scaled $\cos$ and $\sin$ of frequencies $1$ and $2$ and the sign character. 
 Rotating all three edges together preserves the criterion (replace $x$ by $t^jx$), so $2\cdot12^2=288$ faces would suffice; the script checks all $1728$. The script includes three random integer labellings for which the mixed-sign certificate fails on some faces. A first, larger certificate (labels up to about $2000$, also in \texttt{verify.py}) was found by a randomised search over integer labellings and passes the same test; the table above is a smaller replacement.
 \end{remark}
 
+\section{The case $r=10$, $d=1$, $k=5$}
+\begin{theorem}\label{thm:ten}
+Let vertex $j\in\Z_{20}$ of cycle $c\in\{1,\dots,5\}$ carry the integer label $a_c(j)$ below. The affine map $f:C_{20}^{*5}\to\R$ collapses no $\Z/10$-orbit.
+\end{theorem}
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}c|rrrrrrrrrr@{}}
+\toprule
+$j$ & 0&1&2&3&4&5&6&7&8&9\\\midrule
+$a_1(j)$ & $-6$&$-2$&$-14$&0&$-8$&19&4&$-22$&$-13$&$-28$\\
+$a_2(j)$ & $-10$&$-6$&$-20$&$-2$&9&$-20$&19&6&28&15\\
+$a_3(j)$ & $-4$&$-13$&$-6$&$-5$&8&34&$-8$&$-5$&14&6\\
+$a_4(j)$ & 100&59&$-31$&$-95$&$-81$&0&81&95&31&$-59$\\
+$a_5(j)$ & 100&31&$-81$&$-81$&31&100&31&$-81$&$-81$&31\\
+\midrule
+$j$ & 10&11&12&13&14&15&16&17&18&19\\\midrule
+$a_1(j)$ & $-23$&$-31$&$-18$&24&18&28&34&27&27&$-16$\\
+$a_2(j)$ & $-2$&33&$-7$&2&$-14$&$-6$&5&$-22$&$-8$&1\\
+$a_3(j)$ & 13&$-8$&27&36&$-5$&7&$-11$&$-1$&$-29$&$-50$\\
+$a_4(j)$ & $-100$&$-59$&31&95&81&0&$-81$&$-95$&$-31$&59\\
+$a_5(j)$ & 100&31&$-81$&$-81$&31&100&31&$-81$&$-81$&31\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof (exact computation)]
+Here $D(v)=(a_c(j+2m)-a_c(j))_{m=1}^{9}\in\Z^9$, and a maximal face gives ten such vectors, the columns of a $9\times10$ integer matrix $M$. As in the proof of Theorem~\ref{thm:six}, if the signed maximal minors $\kappa_i=(-1)^i\det M^{(i)}$ have entries of both strict signs, then $\ker M=\R\kappa$ contains no nonzero nonnegative vector and $0\notin\conv\{D(v):v\in s\}$. Rotating all five edges together by $t$ preserves this, so it suffices to check the faces whose first edge starts at $j\in\{0,1\}$: $2\cdot20^4=320{,}000$ representatives of the $20^5$ maximal faces. The script \texttt{verify10.py} accompanying this note checks all of them in exact integer arithmetic and finds both strict signs every time; it also checks a random labelling, for which the certificate fails. By Lemma~\ref{lem:face}, $f$ collapses no orbit.
+\end{proof}
+
+\begin{remark}
+Rows $4$ and $5$ are $\cos(3\pi j/10)$ and $\cos(4\pi j/10)$ scaled by $100$ and rounded: they are the cosine cycles of the lift below for the frequencies $h=3,4$. Rows $1$--$3$ were found by a randomised search whose labels have Fourier support in $E_1\oplus E_2\oplus L_5$, then rounded; the proof above uses only the integers in the table. This seed cannot come from a lift: the proper divisors $2$ and $5$ of $10$ are prime, and for prime multiplicity every map at the threshold collapses an orbit.
+\end{remark}
+
 \section{The Fourier lift}
 \begin{theorem}\label{thm:lift}
-Let $r=6m$, $d\ge1$, and $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$. There is an affine map $C_{2r}^{*k}\to\R^d$ with integer labels collapsing no $\Z/r$-orbit.
+Let $s\in\{6,10\}$, $r=sm$, $d\ge1$, and $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$. There is an affine map $C_{2r}^{*k}\to\R^d$ with integer labels collapsing no $\Z/r$-orbit.
 \end{theorem}
 \begin{proof}
-\emph{Step 1: $d=1$, $k=r/2$, real labels.} Take $r/2=3m$ cycles. On cycles $1,2,3$ put the labels $a_c(j\bmod 12)$ of Theorem~\ref{thm:six}; this is well defined on $\Z_{2r}=\Z_{12m}$. For each $h$ with $1\le h<r/2$ and $m\nmid h$ take one further cycle with labels $b_h(j)=\cos(\pi hj/r)$, well defined on $\Z_{2r}$. Among $1\le h\le 3m-1$ exactly the two values $h=m,2m$ are multiples of $m$, so there are $3m-3$ further cycles and $r/2$ in total.
+\emph{Step 1: $d=1$, $k=r/2$, real labels.} Take $r/2$ cycles. On cycles $1,\dots,s/2$ put the labels $a_c(j\bmod 2s)$ of Theorem~\ref{thm:six} ($s=6$) or Theorem~\ref{thm:ten} ($s=10$); this is well defined on $\Z_{2r}=\Z_{2sm}$. For each $h$ with $1\le h<r/2$ and $m\nmid h$ take one further cycle with labels $b_h(j)=\cos(\pi hj/r)$, well defined on $\Z_{2r}$. Among $1\le h\le r/2-1$ exactly the $s/2-1$ values $h=m,2m,\dots,(s/2-1)m$ are multiples of $m$, so there are $(r-s)/2$ further cycles and $r/2$ in total.
 
-\emph{Seed cycles.} For a seed vertex $v$, $O(v)_{m'}=a_c\big((j+2m')\bmod12\big)$ depends only on $m'\bmod6$. Hence $c(v)=\iota(c_6(v))$, where $c_6(v)\in W_6$ is the vector of Theorem~\ref{thm:six} and $\iota:W_6\to W_r$, $x\mapsto(x_{m'\bmod 6})_{m'}$, is linear and injective. Its image consists of the vectors whose Fourier support lies in the frequencies divisible by $m$, namely $E_m\oplus E_{2m}\oplus L_{r/2}$ (as $r/2=3m$).
+\emph{Seed cycles.} For a seed vertex $v$, $O(v)_{m'}=a_c\big((j+2m')\bmod2s\big)$ depends only on $m'\bmod s$. Hence $c(v)=\iota(c_s(v))$, where $c_s(v)\in W_s$ is the vector of the seed and $\iota:W_s\to W_r$, $x\mapsto(x_{m'\bmod s})_{m'}$, is linear and injective. Its image consists of the vectors whose Fourier support lies in the frequencies divisible by $m$, namely $E_m\oplus E_{2m}\oplus\dots\oplus E_{(s/2-1)m}\oplus L_{r/2}$ (as $r/2=(s/2)m$).
 
 \emph{Cosine cycles.} For $v=(h,j)$ on the cycle with frequency $h$, $O(v)_{m'}=\cos(\pi hj/r+2\pi hm'/r)$ has mean zero and lies in $E_h$. Identifying $E_h\cong\mathbb C$, $c(v)=\rho\,e^{i\pi hj/r}$ with $\rho>0$ independent of $j$. So the two endpoints of an edge $\{j,j+1\}$ have vectors of equal length at angle $\pi h/r\in(0,\pi/2)$.
 
-\emph{No zero.} Let $s$ be a maximal face and suppose $\sum_{v\in s}\lambda_vc(v)=0$ with $\lambda\ge0$, $\sum\lambda_v=1$. The seed summands lie in $E_m\oplus E_{2m}\oplus L_{r/2}$, and the cycle with frequency $h$ contributes only to $E_h$, $m\nmid h$. These subspaces are independent, so the $E_h$-component of the sum is that cycle's contribution alone: $\lambda_v\rho e^{i\varphi}+\lambda_{v'}\rho e^{i(\varphi+\pi h/r)}=0$. The two vectors are linearly independent over $\R$, so $\lambda_v=\lambda_{v'}=0$. Thus all weights on cosine cycles vanish, the seed weights sum to $1$, and $\iota\big(\sum\lambda_vc_6(v)\big)=0$. By injectivity of $\iota$, $0\in\conv\{c_6(v):v\in s\cap\text{seed}\}$, which contradicts Theorem~\ref{thm:six}.
+\emph{No zero.} Let $\sigma$ be a maximal face and suppose $\sum_{v\in\sigma}\lambda_vc(v)=0$ with $\lambda\ge0$, $\sum\lambda_v=1$. The seed summands lie in $\iota(W_s)$, and the cycle with frequency $h$ contributes only to $E_h$, $m\nmid h$. These subspaces are independent, so the $E_h$-component of the sum is that cycle's contribution alone: $\lambda_v\rho e^{i\varphi}+\lambda_{v'}\rho e^{i(\varphi+\pi h/r)}=0$. The two vectors are linearly independent over $\R$, so $\lambda_v=\lambda_{v'}=0$. Thus all weights on cosine cycles vanish, the seed weights sum to $1$, and $\iota\big(\sum\lambda_vc_s(v)\big)=0$. By injectivity of $\iota$, $0\in\conv\{c_s(v)\}$ over the seed vertices of the face, which contradicts Theorem~\ref{thm:six} or Theorem~\ref{thm:ten}.
 
 \emph{Step 2: integer labels.} There are finitely many maximal faces, and each $\conv\{D(v):v\in s\}$ is compact and misses $0$. Since $D$ depends linearly on the labels, a sufficiently fine rational approximation of the labels keeps every hull away from $0$; clearing denominators gives integer labels (scaling does not affect collapse).
 
@@ -110,11 +143,11 @@ For every $r\ge2$ and $d\ge1$, every affine map $C_{2r}^{*k}\to\R^d$ collapses a
 \end{remark}
 
 \begin{remark}[Other multiplicities]
-Let $C_{2s}^{*k_0}\to\R$ be a scalar seed with $k_0\ge\lceil s/2\rceil$ and no collapsed $\Z/s$-orbit. For any multiple $r=ms$, repeat the seed labels modulo $2s$ and add one cosine cycle for each $1\le h<r/2$ with $m\nmid h$. Repetition embeds $W_s$ into $W_r$ on the frequencies divisible by $m$, and each added cycle occupies its own complementary Fourier plane, so the proof of Theorem~\ref{thm:lift} applies. The resulting number of cycles is $k_0+\lfloor(r-1)/2\rfloor-\lfloor(s-1)/2\rfloor\ge\lceil r/2\rceil$. (When $s$ is odd and $m$ is even, the sign line $L_{r/2}$ is unused, which does no harm.) The lift therefore gives a scalar counterexample at the dimension threshold for every multiple $r$ of $s$. Seeds at $r=2p$ for primes $p\ge5$ and at $r=pq$ for distinct odd primes would settle the affine question in the negative for every $r$ with two distinct prime divisors. We do not have such seeds.
+Let $C_{2s}^{*k_0}\to\R$ be a scalar seed with $k_0\ge\lceil s/2\rceil$ and no collapsed $\Z/s$-orbit. For any multiple $r=ms$, repeat the seed labels modulo $2s$ and add one cosine cycle for each $1\le h<r/2$ with $m\nmid h$. Repetition embeds $W_s$ into $W_r$ on the frequencies divisible by $m$, and each added cycle occupies its own complementary Fourier plane, so the proof of Theorem~\ref{thm:lift} applies. The resulting number of cycles is $k_0+\lfloor(r-1)/2\rfloor-\lfloor(s-1)/2\rfloor\ge\lceil r/2\rceil$. (When $s$ is odd and $m$ is even, the sign line $L_{r/2}$ is unused, which does no harm.) The lift therefore gives a scalar counterexample at the dimension threshold for every multiple $r$ of $s$. Seeds at $r=2p$ for primes $p\ge7$ and at $r=pq$ for distinct odd primes would settle the affine question in the negative for every $r$ with two distinct prime divisors. We do not have such seeds.
 \end{remark}
 
 \begin{question}
-Let $r$ have at least two distinct prime divisors and $6\nmid r$ (for instance $r=10$ or $r=15$). Does every affine map $C_{2r}^{*k}\to\R^d$ with $2k-1\ge(r-1)d$ collapse a $\Z/r$-orbit? For $r=6$, $d=1$, what happens at $k=4,5$?
+Let $r$ have at least two distinct prime divisors, $6\nmid r$ and $10\nmid r$ (for instance $r=14$ or $r=15$). Does every affine map $C_{2r}^{*k}\to\R^d$ with $2k-1\ge(r-1)d$ collapse a $\Z/r$-orbit? For $r=6$, $d=1$, what happens at $k=4,5$?
 \end{question}
 
 \subsection*{Acknowledgements}
