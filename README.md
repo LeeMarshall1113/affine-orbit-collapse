@@ -46,9 +46,9 @@ whose first edge starts at 0 or 1, plus one random labelling as a negative contr
 `verify14.py` checks the three seed cycles of the r = 14 example; the four cosine cycles are handled
 by the splitting lemma in the paper. For each of the 2 · 28^2 = 1568 seed faces whose first edge
 starts at 0 or 1, `cert14.json` gives an integer vector y with ⟨y, v⟩ > 0 at all six vertices
-(Fourier coordinates in E_1 ⊕ E_2 ⊕ L_7). Cosines and sines are integer approximations within
-2 · 10^-26, computed in exact rational arithmetic, and each check must beat the resulting error
-bound. A control with one coefficient's sign flipped must fail.
+(Fourier coordinates in E_1 ⊕ E_2 ⊕ L_7). Using exact rational arithmetic, the script constructs integers T such that
+T / 10^26 differs from the corresponding cosine or sine by less than 2 · 10^-26, and each check
+must beat the resulting error bound. A control with one coefficient's sign flipped must fail.
 
 ## AI disclosure
 

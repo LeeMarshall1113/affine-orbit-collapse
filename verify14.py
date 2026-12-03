@@ -13,9 +13,9 @@ a collapsed orbit iff 0 lies in the convex hull of its six vectors. For every se
 j in {0, 1} (rotating all edges together is a symmetry: 2 * 28^2 = 1568 representatives) cert14.json gives an
 integer vector y; the script checks y . v > 0 for all six vertices, which puts 0 outside the hull.
 
-Rigour: cos and sin are replaced by integers floor(SCALE * cos), floor(SCALE * sin) computed with exact rational
-arithmetic (Machin's formula for pi and Taylor series with explicit remainder bounds), each within 2 of SCALE times
-the true value. The resulting error in y . v is at most |y|_1 * 2 * max_c,e (|A|+|B|+|C|+|D|) (in units of 1/SCALE),
+Rigour: cos and sin are replaced by integers T = floor(SCALE * (rational Taylor approximation)), computed with
+exact rational arithmetic (Machin's formula for pi and Taylor series with explicit remainder bounds), so that
+T / SCALE differs from the true cosine or sine by less than 2 / SCALE. The resulting error in y . v is at most |y|_1 * 2 * max_c,e (|A|+|B|+|C|+|D|) (in units of 1/SCALE),
 and the check requires the computed y . v to exceed that bound. A control flips one coefficient and must fail.
 """
 from fractions import Fraction
@@ -29,7 +29,7 @@ def arctan_inverse(n):
 
 
 def trig_table(r):
-    """floor(SCALE*cos(pi j/r)), floor(SCALE*sin(pi j/r)) for j in Z_{2r}, each within 2 of the true value."""
+    """Integers T with |T/SCALE - cos(pi j/r)| < 2/SCALE (and likewise for sin), for j in Z_{2r}."""
     pi = 16*arctan_inverse(5) - 4*arctan_inverse(239)
     work = 100*SCALE
     pi = Fraction((pi*work).__floor__(), work)      # |pi - true pi| < 2/work
