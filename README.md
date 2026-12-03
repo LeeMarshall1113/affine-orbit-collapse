@@ -15,7 +15,7 @@ that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by
 The base cases are explicit integer tables: r = 6, d = 1, k = 3 (36 small integers) and
 r = 10, d = 1, k = 5 (100 integers, |label| ≤ 100). The general case follows from a Fourier lift
 and a coordinate join. The cases r = 2p for primes p ≥ 7 and r = pq for distinct odd primes (for
-example r = 14 and r = 15) remain open.
+example r = 14 and r = 15) are left unresolved by this construction.
 
 ## Files
 
