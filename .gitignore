@@ -3,3 +3,6 @@
 *.out
 *.synctex.gz
 __pycache__/
+.peer/
+docs/peer/
+*.pdf.bak
