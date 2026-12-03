@@ -36,7 +36,3 @@ The constructions, the proofs and the computer checks were developed with the as
 models (Claude, Anthropic; Codex, OpenAI), and the computations were checked by independent
 AI-assisted reimplementations. The author has reviewed the final text and takes responsibility
 for it.
-
-## License
-
-Text: CC BY 4.0. Code: MIT.
