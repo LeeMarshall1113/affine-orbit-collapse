@@ -8,25 +8,29 @@ Let Z/r act on the cycle C_{2r} by rotating it through two vertices. Frick
 map C_{2r}^{*k} → R^d collapses a Z/r-orbit once 2k − 1 ≥ (r − 1)d. Both ask whether the affine
 conclusion holds when r has at least two distinct prime divisors.
 
-**Result.** For every r divisible by 6 or by 10, every d ≥ 1 and every k with
+**Result.** For every r divisible by 6, 10 or 14, every d ≥ 1 and every k with
 ⌈((r − 1)d + 1)/2⌉ ≤ k ≤ rd/2, there is an affine map C_{2r}^{*k} → R^d with integer vertex labels
-that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by 6 or by 10.
+that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by 6, 10 or 14.
 
-The base cases are explicit integer tables: r = 6, d = 1, k = 3 (36 small integers) and
-r = 10, d = 1, k = 5 (100 integers, |label| ≤ 100). The general case follows from a Fourier lift
-and a coordinate join. The cases r = 2p for primes p ≥ 7 and r = pq for distinct odd primes (for
-example r = 14 and r = 15) are left unresolved by this construction.
+The base cases are explicit: r = 6, d = 1, k = 3 (36 small integers), r = 10, d = 1, k = 5
+(100 integers, |label| ≤ 100) and r = 14, d = 1, k = 7 (three seed cycles given by 30 integer
+Fourier coefficients, plus four cosine cycles). The general case follows from a Fourier lift and a
+coordinate join. The cases r = 2p for primes p ≥ 11 and r = pq for distinct odd primes (for
+example r = 22 and r = 15) are left unresolved by this construction.
 
 ## Files
 
 - `paper.tex`, `paper.pdf`: the note (5 pages).
 - `verify.py`: exact check of the r = 6 base case. Pure Python, no dependencies, under a second.
+- `verify14.py`, `cert14.json`: rigorous check of the r = 14 seed. Pure Python, no
+  dependencies, under a second.
 - `verify10.py`: exact check of the r = 10 base case. Pure Python, no dependencies; about
   10 seconds on 6 cores (optional argument: number of worker processes).
 
 ```
 python verify.py
 python verify10.py
+python verify14.py
 ```
 
 For each of the 1728 maximal faces of C_12 * C_12 * C_12, the script builds the 5 × 6 integer
@@ -39,6 +43,13 @@ labellings as negative controls, which must fail somewhere. Expected output ends
 matrices). Rotating all edges together is a symmetry, so it checks the 2 · 20^4 = 320,000 faces
 whose first edge starts at 0 or 1, plus one random labelling as a negative control.
 
+`verify14.py` checks the three seed cycles of the r = 14 example; the four cosine cycles are handled
+by the splitting lemma in the paper. For each of the 2 · 28^2 = 1568 seed faces whose first edge
+starts at 0 or 1, `cert14.json` gives an integer vector y with ⟨y, v⟩ > 0 at all six vertices
+(Fourier coordinates in E_1 ⊕ E_2 ⊕ L_7). Cosines and sines are integer approximations within
+2 · 10^-26, computed in exact rational arithmetic, and each check must beat the resulting error
+bound. A control with one coefficient's sign flipped must fail.
+
 ## AI disclosure
 
 The constructions, the proofs and the computer checks were developed with the assistance of AI
@@ -48,4 +59,4 @@ for it.
 
 ## Licence
 
-Paper (paper.tex, paper.pdf): CC BY 4.0. Code (verify.py, verify10.py): MIT.
+Paper (paper.tex, paper.pdf): CC BY 4.0. Code (verify.py, verify10.py, verify14.py) and cert14.json: MIT.
