@@ -1,0 +1,73 @@
+\section{Even $r$: why steep seeds fail}\label{sec:steep}
+Seeds of the shape used in Theorems~\ref{thm:fourteen} and~\ref{thm:twop} are three cycles with vectors in $U=E_1\oplus E_2\oplus L_p$, $r=2p$. In the coordinates of the proof of Theorem~\ref{thm:fourteen}, with $h=\pi/p$, the vertex $(c,j)$, $j=2q+e$, is
+\[
+v(c,j)=\big((A+iB)e^{-iqh},\ (C+iD)e^{-2iqh},\ E(-1)^q\big)\in\mathbb C^2\times\R,\qquad (A,\dots,E)=(A_{c,e},\dots,E_{c,e}).
+\]
+The map $\mathcal R(z_1,z_2,t)=(e^{-ih}z_1,e^{-2ih}z_2,-t)$ sends $v(c,j)$ to $v(c,j+2)$. A maximal face of $C_{4p}^{*3}$ is \emph{bad} if $0$ lies in the convex hull of its six vectors, and a \emph{seed} is a choice of rows with no bad face. This section explains why a natural continuum-limit class of rows cannot give seeds for large $p$, and why that class had to be left to find the seeds of Theorem~\ref{thm:twop}.
+
+\subsection{The steep class}
+Fix real vectors $u=(u_1,u_2)$, $x=(x_1,x_2)$ and $x'=(x_1',x_2')$ with $u_1\ne0$, real drifts $\eta_{c,e}\in\R^2$, and sign amplitudes $E_{c,e}$ with $E_{1,0}=E_{1,1}$, all independent of $p$. The \emph{real-leading class} consists of the rows
+\[
+(A+iB,\ C+iD)_{c,e}=\ell_{c,e}+ih\,\eta_{c,e},\qquad\text{with}\qquad
+\begin{aligned}
+&\ell_{1,0}=\ell_{1,1}=u,\\
+&\ell_{2,0}=x,\ \ell_{2,1}=x',\quad \ell_{3,0}=-x,\ \ell_{3,1}=-x',
+\end{aligned}
+\]
+where the first entry of each vector is the $E_1$-coefficient and the second the $E_2$-coefficient. Put $\kappa=|u_2/u_1|$. The configuration is \emph{steep with margin $m>0$} if $x_2-\kappa|x_1|\ge m$ and $x_2'-\kappa|x_1'|\ge m$. (This is the class up to complex conjugation, which preserves bad faces.)
+
+\begin{theorem}\label{thm:steep}
+Let the data above be steep with margin $m$. Put $u_*=\min(|u_1|,1)$, $m_*=\min(m,1)$, $M_*=\max(1,|x_1|,|x_1'|)$, let $\Lambda\ge1$ bound the absolute values of the coordinates of $u,x,x'$, and let $J\ge\frac1{10}$ bound those of the drifts. Put
+\[
+\delta=\frac{u_*m_*}{m_*+(1+\kappa)(u_*+M_*)},\qquad p_0=\max\Big(3,\Big\lfloor\frac{\pi(8\Lambda+J)}{\delta}\Big\rfloor+1\Big).
+\]
+Then for every odd $p\ge p_0$ the configuration has at least two bad faces, in different $\Z/r$-orbits. In particular it is not a seed.
+\end{theorem}
+
+\begin{proof}[Proof (outline)]
+\emph{Step 1 (a mod $2$ invariant).} Shifting all three edges by $t$ shifts the cycle-$2$ edge by two, so every orbit of maximal faces has exactly one representative whose cycle-$2$ edge starts at $j_2\in\{0,1\}$. Let $\mathcal P$ be the path formed by these two cycle-$2$ edges. Split the cycle-$3$ edges into the half-loops $\mathcal H_0=\{j_3:\min(j_3,4p-j_3)<p\}$ (relative phase in $(-\pi/2,\pi/2)$) and $\mathcal H_\pi$, its complement. For $\mathrm{ph}\in\{0,\pi\}$ let $S_{\mathrm{ph}}$ be the number, modulo $2$, of zeros of the affine map from the $5$-dimensional chain $\gamma_1*\mathcal P*\mathcal H_{\mathrm{ph}}$ (the join of cycle $1$, the path $\mathcal P$ and the half-loop) to $U\cong\R^5$. At transverse configurations an interior zero is exactly a bad face with cycle-$2$ edge in $\mathcal P$ and cycle-$3$ edge in $\mathcal H_{\mathrm{ph}}$. Counting zeros of the join map, rather than testing signs of minors, keeps $S_{\mathrm{ph}}$ defined at degenerate configurations such as the base point of Step~5.
+
+\emph{Step 2 (walls only at the cuts).} Along a generic path of configurations, $S_{\mathrm{ph}}$ changes only when a zero crosses the boundary of the chain, namely $\gamma_1*\partial\mathcal P*\mathcal H_{\mathrm{ph}}$ or $\gamma_1*\mathcal P*\partial\mathcal H_{\mathrm{ph}}$, since $\gamma_1$ is closed. The two endpoints of $\mathcal P$ are $v(2,0)$ and $v(2,2)=\mathcal R v(2,0)$, and $\mathcal R$ maps every cycle to itself. So an event at $v(2,2)$ corresponds under $\mathcal R^{-1}$ to an event at $v(2,0)$, and the two cancel modulo $2$ unless the cycle-$3$ edge leaves $\mathcal H_{\mathrm{ph}}$ under $\mathcal R^{-1}$. That happens only within one step of the cuts, where the relative phase is $\pm\pi/2$. Events on the second boundary term lie at the cuts themselves. Hence $S_{\mathrm{ph}}$ can change only at a \emph{cut event}: a zero whose cycle-$3$ point is within phase $4h$ of $\pm\pi/2$. The general-position input is a small $\mathcal R$-equivariant perturbation, which can be chosen on orbit representatives because the action on the join is free. We only sketch this step.
+
+\emph{Step 3 (no cut event in the limit).} As $h\to0$, a cut event would give $0=\lambda y+\mu\xi+\nu c$ with $\lambda,\mu,\nu\ge0$ and $\lambda+\mu+\nu=1$, where:
+\begin{itemize}
+\item $y=(u_1e^{-i\theta},u_2e^{-2i\theta},\cdot)$ is a point of cycle $1$;
+\item $\xi$ is a point of $\mathcal P$, with real planar part $(\xi_1,\xi_2)$, a convex combination of $x$ and $x'$;
+\item $c$ is a cycle-$3$ point at phase $\pm\pi/2$, with planar part $(\pm ic_1,c_2)$, where $(c_1,c_2)$ is a convex combination of $x$ and $x'$.
+\end{itemize}
+Since the steep set $\{(s_1,s_2):s_2-\kappa|s_1|\ge m\}$ is convex, $\xi_2\ge m+\kappa|\xi_1|$ and $c_2\ge m+\kappa|c_1|$. Put $s=\mu+\nu$, and let $Z=(Z_1,Z_2)$ be the planar part of $\lambda y+\mu\xi+\nu c$. Then $|Z_1|\ge(1-s)u_*-sM_*$. Moreover $\operatorname{Re}Z_2\ge-\lambda|u_2|+sm+\kappa(\mu|\xi_1|+\nu|c_1|)$, and $\lambda|u_1|\le|Z_1|+\mu|\xi_1|+\nu|c_1|$ gives $\operatorname{Re}Z_2+\kappa|Z_1|\ge sm$. If both $|Z_1|$ and $|\operatorname{Re}Z_2|$ were less than $\delta$, the first bound would give $s>(u_*-\delta)/(u_*+M_*)$ and the second $s<(1+\kappa)\delta/m_*$, which together contradict the definition of $\delta$. So $\max(|Z_1|,|\operatorname{Re}Z_2|)\ge\delta$. This is uniform in $\theta$ and in the weights, and does not use the sign coordinate.
+
+\emph{Step 4 (finite $p$).} Replacing a cycle-$1$ edge by the phase of its first endpoint, $\mathcal P$ by phase $0$, and a cycle-$3$ cut edge by phase $\pm\pi/2$ moves phases by at most $4h$. With $|e^{ik\eta}-1|\le k|\eta|$ for $k=1,2$ and the drifts, each planar coordinate of each point, and so of each convex combination, moves by at most $h(8\Lambda+J)$. For $p\ge p_0$ this is less than $\delta$, so there is no cut event.
+
+\emph{Step 5 (homotopy to an exact base).} Reindex cycle $1$ by $\mathcal R^p$ if necessary, so that $u_1>0$. Then move $u_2$ to $0$, which lowers $\kappa$ and keeps steepness, and interpolate linearly to the base point given by the rows, the same for both parities,
+\[
+w_1=(1+ih/10,\,0,\,0),\qquad w_2=(1,\,1,\,0),\qquad w_3=(-1+ih/10,\,-1,\,1)
+\]
+in the coordinates $(A+iB,\,C+iD,\,E)$. Along this path $|u_1|\ge u_*$, the margin is at least $m_*$, $\kappa$ does not increase, and the constants stay within $M_*,\Lambda,J$. Steps 3 and 4 use neither the sign coordinate nor the relation between cycles $2$ and $3$, so the path is cut-free for $p\ge p_0$, and $S_0,S_\pi$ are constant along it. At the base the even edges are degenerate. A direct computation, projecting first to $E_2\oplus L_p$ where cycle $1$ disappears, shows that the join map has exactly two zeros, both transverse, with cycle-$3$ edges $j_3=1\in\mathcal H_0$ and $j_3=2p+1\in\mathcal H_\pi$. So $S_0=S_\pi=1$.
+
+\emph{Conclusion.} At the given configuration $S_0=S_\pi=1$, so each half-loop contains a bad face whose cycle-$2$ edge lies in $\mathcal P$. At a non-transverse configuration, take limits of zeros; cut separation keeps each limit in its own half. The two faces differ in their cycle-$3$ edges and are both orbit representatives, so they lie in different orbits.
+\end{proof}
+
+\begin{remark}
+The bound $p_0$ is far from sharp. At five points of the steep class found by numerical search it is $971$, $977$, $993$, $996$ and $1606$, so Theorem~\ref{thm:steep} says nothing at the values of $p$ actually searched. There the conclusion is numerical. Floating-point computations, with exact recomputation of near-degenerate signs, give $(S_0,S_\pi)=(1,1)$ at $63$ steep points for $p=31,61,101$. Exact-sign checks give it at one point in each of the $64$ sign-pattern components for $p=11,13,31$. All $240$ evaluations along the homotopy of Step~5 from those five points, at $p=11,13$, also give $(1,1)$. Steepness is used: at non-steep points of the real-leading class, $(S_0,S_\pi)=(0,0)$ occurred at $10$ of $20$ points for $p=31$. Every search inside the steep class ended with exactly two bad faces, one in each half-loop.
+\end{remark}
+
+\begin{remark}[No uniform margin]\label{rem:euler}
+A different argument shows that no three-cycle seed with vectors in $U$ can keep a margin bounded below as $p$ grows, whatever its rows. Let $\Lambda$ be the largest modulus of the planar coefficients $A+iB$, $C+iD$. We claim that for every $p$, some maximal face of $C_{4p}^{*3}$ has a point of its closed convex hull with $t=0$, $|z_1|\le1.5\Lambda h$ and $|z_2|\le3\Lambda h$. Then the distance from $0$ to that hull is at most $\sqrt{1.5^2+3^2}\,\Lambda h<3.36\,\Lambda h$.
+
+\emph{Sign zero.} On an even edge $(2q,2q+1)$ of cycle $c$ the sign coordinates are $(-1)^q(E_{c,0},E_{c,1})$, and on an odd edge $(2q+1,2q+2)$ they are $(-1)^q(E_{c,1},-E_{c,0})$. So one of the two edge types carries a point with $t=0$ at a weight $\lambda_c\in[0,1]$ that depends only on $E_{c,0},E_{c,1}$, not on $q$.
+
+\emph{Continuum zero.} Let $\alpha_c$ and $\beta_c$ be the $\lambda_c$-averages of the first- and second-harmonic coefficients of the two rows of cycle $c$, and define $F:S^5\to\mathbb C^2$ on the unit sphere of $\mathbb C^3$ by
+\[
+F(z)=\sum_{c=1}^3\big(\alpha_c|z_c|z_c,\ \beta_cz_c^2\big).
+\]
+Then $F(\zeta z)=(\zeta F_1(z),\zeta^2F_2(z))$ for $|\zeta|=1$. The diagonal circle action on $S^5$ is free with quotient $\mathbb{CP}^2$, so $F$ is a section of $\mathcal O(1)\oplus\mathcal O(2)$ (up to the sign convention). Its Euler class $2u^2\ne0$ in $H^4(\mathbb{CP}^2)$ \cite{MS}, so $F$ has a zero $z^*$. With $t_c=|z^*_c|^2$ and $\theta_c=-\arg z_c^*$, this zero is the convex combination $\sum_ct_c(\alpha_ce^{-i\theta_c},\beta_ce^{-2i\theta_c})=0$. Some $t_c$ may vanish, so this is a point of the closed hull, not necessarily of its relative interior.
+
+\emph{Rounding.} Round each $\theta_c$ to the nearest lattice phase $q_ch$ and use the edge of the chosen type at $q_c$. The phase error is at most $h/2$, or $3h/2$ at the far end of an odd edge, so the first and second planar coordinates move by at most $1.5\Lambda h$ and $3\Lambda h$, and the sign coordinate stays exactly $0$. The three chosen edges, one per cycle, form a maximal face.
+
+\emph{Scope.} This rules out proofs that start from a strictly good continuum configuration with a fixed margin and perturb it to all large $p$. That is the method of Theorem~\ref{thm:steep}, run in the opposite direction, and it fails for every choice of rows, steep or not. It says nothing against seeds at every $p$, or against margins that shrink like $c/p$. The bound concerns the geometric distance to the hull. For the seeds found by search at $19\le p\le59$, that distance is between $10^{-5}\Lambda$ and $10^{-3}\Lambda$, far inside $3.36\,\Lambda h$ and with no visible $1/p$ trend, so the bound is not what limits them.
+\end{remark}
+
+\begin{remark}[The seeds of Theorem~\ref{thm:twop}]\label{rem:twopsteep}
+Theorem~\ref{thm:steep} does not apply to the seeds of Theorem~\ref{thm:twop}, which lie outside the real-leading class. Their imaginary parts $B,D$ are of the same order as $A,C$ and do not shrink like $h$ as $p$ grows, so they are not real leading rows plus bounded drifts. They were found by leaving that class: the sign-line amplitudes were fitted by linear programming over a few-parameter planar family. Remark~\ref{rem:euler} shows that every seed of this shape has a geometric margin $O(1/p)$. The seeds at each $p$ are therefore lattice phenomena with no strictly good continuum limit, which is consistent with the absence of a uniform construction for all primes $p$.
+\end{remark}

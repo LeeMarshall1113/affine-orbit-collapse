@@ -1,0 +1,208 @@
+\section{Odd $r$: a two-plane covering bound}\label{sec:odd}
+For odd $r$ the constructions above have no analogue, and we expect the opposite answer at the threshold $d=1$, $k=(r+1)/2$. This section does \emph{not} prove collapse for any odd $r$. It proves a two-plane inequality (inequality~\eqref{eq:H} below) in a restricted model: two curves whose projections to one Fourier plane are circles traversed monotonically, and rays along the other plane. Remark~\ref{rem:oddcond} explains how a much stronger covering statement would give collapse, and Remark~\ref{rem:oddnot} lists what is not covered.
+
+\subsection{The two-plane problem}
+Let $r$ be odd, $m=(r-1)/2$ and $\zeta=e^{2\pi i/r}$, so that $W_r=E_1\oplus\dots\oplus E_m$. We identify each $E_h$ with $\mathbb C$ so that $t$ acts on $E_h$ as multiplication by $\zeta^h$. For $z\in\mathbb C\setminus\{0\}$ we write $\arg z\in\R/\Z$ for its argument in turns, $z=|z|e^{2\pi i\arg z}$.
+
+Fix $1\le a<b\le m$ and put $T=\operatorname{diag}(\zeta^a,\zeta^b)$ on $E_a\oplus E_b=\mathbb C^2$. If two cycles have all their vectors $c(v)$ in $E_a\oplus E_b$, joining consecutive vertices gives two closed polygons $G_1,G_2:\R/\Z\to\mathbb C^2$, with vertex $j$ at parameter $j/(2r)$, and $G_i(\tau+1/r)=TG_i(\tau)$. A vector $y\ne0$ lies in the cone over a maximal face of their join iff
+\begin{equation}\label{eq:hit}
+(1-\lambda)G_1(\tau)+\lambda G_2(\sigma)=\rho y
+\end{equation}
+for some $\tau,\sigma$ on the two edges, $\lambda\in[0,1]$ and $\rho>0$. We use \eqref{eq:hit} for any two continuous curves with $G_i(\tau+1/r)=TG_i(\tau)$. A solution $(\tau,\sigma,\lambda,\rho)$ with $0<\lambda<1$ is a \emph{hit} of $y$. Put $F(\tau,\sigma,\lambda,\rho)=(1-\lambda)G_1(\tau)+\lambda G_2(\sigma)-\rho y$, and identify $\mathbb C^2$ with $\R^4$ by the real and imaginary parts of the two coordinates. We call $y$ \emph{regular} if there are finitely many hits, no solution of \eqref{eq:hit} has $\lambda\in\{0,1\}$, and $F$ is $C^1$ near each hit with invertible derivative there. A hit then has the sign $\varepsilon=-\operatorname{sign}\det dF$, with the coordinates ordered $(\tau,\sigma,\lambda,\rho)$. Let $P(y)$ and $M(y)$ be the numbers of hits of sign $+1$ and $-1$, and put $N=P+M$ and $\Delta=P-M$. The inequality studied here is
+\begin{equation}\label{eq:H}
+(r-b)P+bM\ \ge\ ab(r-b).
+\end{equation}
+
+\begin{question}\label{q:H}
+Does \eqref{eq:H} hold for every pair of cycles with vectors in $E_a\oplus E_b$ and every regular $y$?
+\end{question}
+Extensive numerical searches over pairs of cycles and rays found no violation of \eqref{eq:H}, and attained equality in every degree chamber tested. We prove it only in the model of \S\ref{ss:mono} below.
+
+\begin{lemma}\label{lem:Hcover}
+If \eqref{eq:H} holds then $N\ge ab$.
+\end{lemma}
+\begin{proof}
+Substituting $P=(N+\Delta)/2$ and $M=(N-\Delta)/2$, \eqref{eq:H} reads $rN+(r-2b)\Delta\ge2ab(r-b)$. If $\Delta\ge ab$ then $N\ge|\Delta|\ge ab$. Otherwise, since $r-2b>0$, $rN\ge2ab(r-b)-(r-2b)\Delta>2ab(r-b)-(r-2b)ab=abr$.
+\end{proof}
+
+\begin{lemma}[Degree reduction]\label{lem:chamber}
+Suppose $\Delta\equiv ab\pmod r$. Then \eqref{eq:H} holds unless $\Delta=ab-jr$ for some $1\le j\le a-1$. In that case \eqref{eq:H} is equivalent to $P\ge(a-j)b$, and to $M\ge j(r-b)$. In particular \eqref{eq:H} holds whenever $a=1$.
+\end{lemma}
+\begin{proof}
+If $\Delta\ge ab$ then $P=M+\Delta\ge ab$, so $(r-b)P\ge ab(r-b)$. If $\Delta\le-a(r-b)$ then $M\ge-\Delta\ge a(r-b)$, so $bM\ge ab(r-b)$. The remaining values of $\Delta\equiv ab$ in $(-a(r-b),ab)$ are $ab-jr$ with $1\le j\le a-1$. There $(r-b)P+bM=rP-b\Delta=rP-ab^2+jbr$, which is at least $ab(r-b)$ iff $P\ge(a-j)b$; and $M=P-\Delta$.
+\end{proof}
+We call $j$ the \emph{chamber}.
+
+\subsection{The monotone model}\label{ss:mono}
+A \emph{monotone pair} is a pair of curves
+\[
+G_1(\tau)=\big(\rho_1e^{2\pi i(a\tau+\theta_1)},\,g_1(\tau)\big),\qquad G_2(\sigma)=\big(\rho_2e^{2\pi i((a-r)\sigma+\theta_2)},\,g_2(\sigma)\big),
+\]
+with $\rho_i>0$, $\theta_i\in\R$, and $g_i:\R/\Z\to\mathbb C$ of class $C^1$ with $g_i(\tau+1/r)=\zeta^bg_i(\tau)$. Then $G_i(\tau+1/r)=TG_i(\tau)$, and the $E_a$-projections are circles traversed monotonically with windings $a$ and $a-r$. Each $g_i$ has Fourier support in $b+r\Z$. We consider the $E_b$-axis rays $y=(0,e^{2\pi i\varphi})$.
+
+Put $\lambda_0=\rho_1/(\rho_1+\rho_2)$ and $g=\gcd(a,r)$. A hit of $(0,e^{2\pi i\varphi})$ has vanishing $E_a$-part, which forces $\lambda=\lambda_0$ and $a\tau-(a-r)\sigma\equiv\kappa:=\theta_2-\theta_1+\tfrac12\pmod 1$. Since $\gcd(a,a-r)=g$, the solutions $(\tau,\sigma)$ of this congruence form $g$ disjoint \emph{matching circles} $Z_1,\dots,Z_g$. Each is parametrised injectively by $u\in\R/\Z$ as $(\tau,\sigma)=(\tau_c+\tfrac{a-r}{g}u,\ \sigma_c+\tfrac agu)$, and on $Z_c$ we put
+\[
+\gamma_c(u)=(1-\lambda_0)\,g_1\big(\tau_c+\tfrac{a-r}gu\big)+\lambda_0\,g_2\big(\sigma_c+\tfrac agu\big).
+\]
+If some $\gamma_c$ vanishes, then $0=(1-\lambda_0)G_1(\tau)+\lambda_0G_2(\sigma)$; for a pair of cycles this is a collapsed orbit on a face of their join. We assume throughout that every $\gamma_c$ is nowhere zero.
+
+\begin{lemma}[Sign rule]\label{lem:signrule}
+The hits of $y=(0,e^{2\pi i\varphi})$ correspond bijectively to the pairs $(c,u)$ with $\arg\gamma_c(u)=\varphi$, via $\rho=|\gamma_c(u)|$. At such a point
+\[
+\det dF=-2\pi g(\rho_1+\rho_2)(1-\lambda_0)\rho_1\,\operatorname{Im}\big(e^{-2\pi i\varphi}\gamma_c'(u)\big).
+\]
+Hence $y$ is regular iff every crossing of the half-line $e^{2\pi i\varphi}\R_{>0}$ by the curves $\gamma_c$ is transverse; a hit has sign $+1$ iff $\arg\gamma_c$ increases through $\varphi$; and $\Delta=\sum_c\operatorname{wind}\gamma_c$. The regular $\varphi$ form an open set of full measure.
+\end{lemma}
+\begin{proof}
+The correspondence was shown above. At a hit write $G_1^a=\rho_1e^{2\pi i\psi}$, so that $G_2^a=-\rho_2e^{2\pi i\psi}$, and rotate $E_a$ by $e^{-2\pi i\psi}$, which does not change the determinant. The $E_a$-parts of the columns $\partial_\tau F,\partial_\sigma F,\partial_\lambda F,\partial_\rho F$ are then $2\pi ia(1-\lambda)\rho_1$, $2\pi i(r-a)\lambda\rho_2$, $-(\rho_1+\rho_2)$ and $0$. Replace the column $\partial_\sigma F$ by $T_uF=(a-r)\partial_\tau F+a\partial_\sigma F$; this multiplies the determinant by $a$. Since $\lambda_0\rho_2=(1-\lambda_0)\rho_1$, the $E_a$-part of $T_uF$ vanishes, and its $E_b$-part is the derivative of the residual along $Z_c$, namely $g\gamma_c'(u)$. Expanding along the two $E_a$ rows,
+\[
+a\det dF=-(\rho_1+\rho_2)\cdot2\pi a(1-\lambda_0)\rho_1\cdot\operatorname{Im}\big(\overline{y_b}\,g\gamma_c'(u)\big),\qquad y_b=e^{2\pi i\varphi},
+\]
+which is the formula. At a hit $\gamma_c(u)=|\gamma_c(u)|e^{2\pi i\varphi}$, so $\operatorname{Im}(e^{-2\pi i\varphi}\gamma_c')=2\pi|\gamma_c|\,(\arg\gamma_c)'$, which gives the next two claims. No solution of \eqref{eq:hit} has $\lambda\in\{0,1\}$, since $|G_i^a|>0$. For transverse crossings, the signed count of crossings of a half-line is the winding number. Finally, the critical values of the $C^1$ maps $\arg\gamma_c:\R/\Z\to\R/\Z$ form a closed null set.
+\end{proof}
+
+\begin{remark}\label{rem:persist}
+At a regular $y$ each hit persists, with its sign, for $y'$ near $y$, by the implicit function theorem. No other hits appear, since for $y'$ near $y$ every hit lies near a hit of $y$ (the solution set of \eqref{eq:hit} is compact in $\lambda\in[0,1]$, $\rho\le C$). So $(P,M)$ is constant on a neighbourhood of $y$ in $\mathbb C^2$ that contains mixed rays. That neighbourhood depends on the pair.
+\end{remark}
+
+\begin{lemma}[Normal form]\label{lem:normal}
+\textup{(i)} Let $g=1$ and $\gamma=\gamma_1$. Then $\gamma(u+1/r)=\zeta^{ab}\gamma(u)$, so $\Delta=\operatorname{wind}\gamma\equiv ab\pmod r$. Write $\Delta=ab-jr$. Then $\gamma(u)=e^{2\pi i\Delta u}H(ru)$, where $H:\R/\Z\to\mathbb C$ is $C^1$, nowhere zero, has winding $0$, and has Fourier support in $(j+a\Z)\cup(j-b+(r-a)\Z)$.
+
+\textup{(ii)} Let $a=3$ and $r=3R$, so $g=3$. The generator permutes the three matching circles cyclically. With origins $(\tau_0+c/r,\sigma_0+c/r)$, $c=0,1,2$, we have $\gamma_c=\zeta^{bc}\gamma_0$. All three have the same winding $W\equiv b\pmod R$. Writing $W=b-jR$, we get $\Delta=3W=3b-jr\equiv ab\pmod r$, and $\gamma_0(u)=e^{2\pi iWu}G(Ru)$ with $G$ $C^1$, nowhere zero, of winding $0$, and with Fourier support in $(j+3\Z)\cup(j-b+(r-3)\Z)$.
+\end{lemma}
+\begin{proof}
+(i) Shifting $u$ by $1/r$ shifts $\tau$ by $(a-r)/r\equiv a/r$ and $\sigma$ by $a/r$, and $g_i(\cdot+a/r)=\zeta^{ab}g_i$. So the lifted argument of $\gamma$ grows by the same amount $ab/r+n$ on every interval of length $1/r$, and $\operatorname{wind}\gamma=ab+rn$. The frequencies of $\gamma$ lie in $(a-r)(b+r\Z)\cup a(b+r\Z)$, all $\equiv ab\equiv\Delta\pmod r$. Hence $e^{-2\pi i\Delta u}\gamma(u)$ has Fourier support in $r\Z$, so it is $1/r$-periodic and equals $H(ru)$ for a $C^1$ function $H$ on $\R/\Z$. For $f=a(b+rn)$ we get $(f-\Delta)/r=an+j$, and for $f=(a-r)(b+rn)$ we get $j-b+(a-r)n$. Finally $\Delta=\operatorname{wind}\gamma=\Delta+r\operatorname{wind}H$.
+
+(ii) The matching congruence reads $\tau+(R-1)\sigma\in(\kappa+c)/3+\Z$ for $c\in\Z/3$, and the generator $(\tau,\sigma)\mapsto(\tau+1/r,\sigma+1/r)$ adds $R/r=1/3$, so it sends $c$ to $c+1$. Here $((a-r)/g,a/g)=(1-R,1)$, and $g_i(\cdot+c/r)=\zeta^{bc}g_i$ gives $\gamma_c=\zeta^{bc}\gamma_0$. Shifting $u$ by $1/R$ shifts $\tau$ and $\sigma$ by $3/r$ modulo $1$, so $\gamma_0(u+1/R)=e^{2\pi ib/R}\gamma_0(u)$ and $W\equiv b\pmod R$. By Lemma~\ref{lem:signrule}, $\Delta=3W$. The frequencies of $\gamma_0$ are $b+rn$ and $(1-R)(b+rn)$. Subtracting $W$ gives $R(3n+j)$ and $R\big(j-b+(3-r)n\big)$, and $\operatorname{wind}G=0$ as in (i).
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:count}
+Let $H:\R/\Z\to\mathbb C$ be $C^1$ and nowhere zero with winding $0$, and let $\alpha:\R/\Z\to\R$ be a continuous lift of $\arg H$. Let $r,\Delta'\in\Z$, let $d_0\ge1$ divide $\Delta'$, and put $\beta(v)=r\alpha(v)+\Delta'v$. Then $\beta(v+1)-\beta(v)=\Delta'\in d_0\Z$. For $\varphi\in\R$ let $U(\varphi)$ and $L(\varphi)$ be the numbers of $v\in\R/\Z$ with $\beta(v)\in r\varphi+d_0\Z$ and $\beta'(v)>0$, respectively $<0$. Call $\varphi$ regular if $\beta'\ne0$ at all such $v$.
+\begin{enumerate}
+\item[(a)] In Lemma~\ref{lem:normal}(i), take $\Delta'=\Delta$ and $d_0=\gcd(\Delta,r)$. Then $P=d_0U(\varphi)$ and $M=d_0L(\varphi)$, and the two notions of regularity agree.
+\item[(b)] In Lemma~\ref{lem:normal}(ii) with $3\nmid b$, take $H=G$, $\Delta'=\Delta$ and $d_0=\gcd(b,r)$. Then $P=d_0U(\varphi)$ and $M=d_0L(\varphi)$.
+\item[(c)] Let $\varphi$ be regular, and let $[s_i,s_i+\ell_i]$, $1\le i\le n$, be arcs of $\R/\Z$ with $0<\ell_i<1$ and pairwise disjoint interiors, such that $\beta(s_i+\ell_i)-\beta(s_i)\ge m_id_0$ for integers $m_i\ge0$. Then $U(\varphi)\ge\sum m_i$. The same holds with drops $\beta(s_i)-\beta(s_i+\ell_i)\ge m_id_0$ and $L(\varphi)$.
+\item[(d)] For regular $\varphi$, $U(\varphi)-L(\varphi)=\Delta'/d_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A continuous lift of $\arg\gamma$ is $\Delta u+\alpha(ru)$. Writing $ru=v+k$ with $v\in[0,1)$ and $0\le k<r$, and multiplying by $r$, the crossing condition $\arg\gamma(u)=\varphi$ becomes $\beta(v)\in r\varphi-k\Delta+r\Z$, and counterclockwise crossings are those with $\beta'(v)>0$. As $k$ runs over $\Z/r$, $k\Delta\bmod r$ runs over $d_0\Z/r\Z$, taking each value $d_0$ times.
+
+(b) On $Z_c$, a lift of $\arg\gamma_c$ is $bc/r+Wu+\alpha(Ru)$. As in (a), with $Ru=v+k$ and $0\le k<R$, the crossings of $Z_c$ are the $v$ with $\beta_0(v):=R\alpha(v)+Wv\in R\varphi-bc/3-kW+R\Z$. Since $\gcd(W,R)=\gcd(b,R)=d_0$, this gives $P_c=d_0\cdot\#\{v:\beta_0(v)\in R\varphi-bc/3+d_0\Z,\ \beta_0'(v)>0\}$. Multiplying by $3$, $3\beta_0=\beta$, and the level set becomes $r\varphi-bc+3d_0\Z$. Write $b=d_0b'$ with $3\nmid b'$. As $c$ runs over $0,1,2$, $bc\bmod3d_0$ runs over $\{0,d_0,2d_0\}$, so the three level sets partition $r\varphi+d_0\Z$. Summing over $c$ gives $P=d_0U(\varphi)$.
+
+(c) $U$ is locally constant at a regular $\varphi$: transverse level crossings persist and stay isolated, and by compactness no others appear. So we may move $\varphi$ slightly, without changing $U$, until no endpoint value $\beta(s_i)$, $\beta(s_i+\ell_i)$ lies in $r\varphi+d_0\Z$. The open interval $(\beta(s_i),\beta(s_i+\ell_i))$ then contains at least $m_i$ levels. For each such level the $C^1$ function $\beta$ crosses it transversally, finitely often, with up-crossings exceeding down-crossings by one, so at least one up-crossing lies in $(s_i,s_i+\ell_i)$. Distinct levels give distinct points, and since $\ell_i<1$ and the interiors are disjoint, distinct arcs give distinct points of $\R/\Z$.
+
+(d) The signed number of transverse crossings of the levels $r\varphi+d_0\Z$ by $\beta$ on $[0,1]$ is $(\beta(1)-\beta(0))/d_0$.
+\end{proof}
+
+\subsection{Theorems at $a=3$}
+Fix an odd $r$ and $4\le b\le(r-1)/2$ (so $r\ge9$), $j\in\{1,2\}$, and put $q=r-3$, $\Delta=3b-jr$, $d_0=\gcd(b,r)$ and $\omega=e^{2\pi i/3}$. Then $d_0$ divides $b$, $r-b$ and $\Delta$. We call $H$ \emph{admissible} if it is $C^1$ on $\R/\Z$, nowhere zero, of winding $0$, with Fourier support in $(j+3\Z)\cup(j-b+q\Z)$. We use $\alpha$, $\beta=r\alpha+\Delta v$, $U$ and $L$ as in Lemma~\ref{lem:count}, with $\Delta'=\Delta$. The \emph{rise} of an arc $[s,s+\ell]$ is $\beta(s+\ell)-\beta(s)$.
+
+\begin{theorem}[Even spectrum]\label{thm:oddA}
+Let $3\nmid r$, $j\equiv b\pmod2$, and let $H$ be admissible with Fourier support in $2\Z$. Then $U(\varphi)\ge(3-j)b/d_0$ for every regular $\varphi$.
+\end{theorem}
+\begin{proof}
+Since $H(v+\tfrac12)=H(v)$, $H(v)=G(2v)$ with $G$ $C^1$ on $\R/\Z$ and $\operatorname{wind}G=0$. The even elements of $j+3\Z$ are $2(j'+3\Z)$, with $j'=2$ for $j=1$ and $j'=1$ for $j=2$. Every element of $j-b+q\Z$ is even. So $G$ has Fourier support in $(j'+3\Z)\cup(c_1+r_1\Z)$, where $c_1=(j-b)/2$ and $r_1=q/2$; here $1\le|c_1|\le(r-3)/4<r_1$. Since $r$ is odd, $d_0$ is odd, and $\Delta$ is even (because $b\equiv j$), so $d_0\mid\Delta/2$. With $\alpha_G(w)=\alpha(w/2)$ and $\beta_G(w)=r\alpha_G(w)+(\Delta/2)w$ we have $\beta(v)=\beta_G(2v)$. Hence $U(\varphi)=2U_G(\varphi)$, where $U_G$ counts the up-crossings of $\beta_G$ through $r\varphi+d_0\Z$ over one period.
+
+\emph{Phase match.} For $s\in[0,1]$ put $F_s(w)=G(w)-s\,\omega^{-j'}G(w+\tfrac13)$. Its coefficient at $f$ is $c_f(1-s\omega^{f-j'})$, so $F_1$ has Fourier support in $c_1+r_1\Z$. If $F_1$ were nowhere zero, then $F_1(w+1/r_1)=e^{2\pi ic_1/r_1}F_1(w)$ would give $\operatorname{wind}F_1\equiv c_1\not\equiv0\pmod{r_1}$. If no $F_s$ vanished, $F_1$ would be homotopic to $F_0=G$, which has winding $0$. So some $F_s$ vanishes at a point $w_0$, and $s>0$ because $G$ has no zero. Then $G(w_0+\tfrac13)=s^{-1}\omega^{j'}G(w_0)$, so $\alpha_G(w_0+\tfrac13)-\alpha_G(w_0)=j'/3+n$ for some $n\in\Z$.
+
+\emph{Rises.} The arc $[w_0,w_0+\tfrac13]$ rises $r(j'/3+n)+\Delta/6=\rho_0+rn$, where $\rho_0=b/2$ for $j=2$ and $\rho_0=(r+b)/2$ for $j=1$. The complementary arc rises $\Delta/2-\rho_0-rn=b-r(n+1)$. If $n\ge0$ the first arc rises at least $\rho_0\ge(3-j)b/2$; if $n\le-1$ the second rises at least $b\ge(3-j)b/2$. Since $(3-j)b/2$ is a multiple of $d_0$, Lemma~\ref{lem:count}(c) applied to $\beta_G$ gives $U_G\ge(3-j)b/(2d_0)$.
+\end{proof}
+
+\begin{theorem}[Chamber $j=1$]\label{thm:oddB}
+Let $j=1$ and let $H$ be admissible. Then for every regular $\varphi$, $U(\varphi)\ge2b/d_0$ and $L(\varphi)\ge(r-b)/d_0$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:count}(d), $L=U-\Delta/d_0$, so the second bound follows from the first.
+
+\emph{Step 0.} If some arc of length in $(0,1)$ rises at least $2b$, we are done by Lemma~\ref{lem:count}(c). Assume not. An arc and its complement rise $\Delta$ in total, so every arc of length in $(0,1)$ then rises more than $\Delta-2b=b-r$.
+
+\emph{Step 1 (matches).} Put $\Phi(v)=\omega^{-1}H(v+\tfrac13)/H(v)$, continuous and nowhere zero. Call $v$ a \emph{match} if $\Phi(v)\in(0,\infty)$, i.e.\ $\alpha(v+\tfrac13)-\alpha(v)=\tfrac13+n$ with $n\in\Z$. The arc $[v,v+\tfrac13]$ then rises $r(\tfrac13+n)+\Delta/3=b+rn$. By Step~0 this lies in $(b-r,2b)$, so $n=0$, and every match arc rises exactly $b$.
+
+\emph{Step 2.} If two matches $v_1,v_2$ satisfy $v_2-v_1\in[\tfrac13,\tfrac23]\pmod1$, their arcs $[v_i,v_i+\tfrac13]$ have disjoint interiors, and Lemma~\ref{lem:count}(c) gives $U\ge2b/d_0$.
+
+\emph{Step 3.} Otherwise, let $Z$ be the set of matches, closed because $Z=\Phi^{-1}([0,\infty))$. We claim that the complement of $Z$ contains an open arc $I$ of length greater than $\tfrac23$. If $Z=\emptyset$ this is clear. Otherwise pick $z_0\in Z$. Then $Z\subset(z_0-\tfrac13,z_0+\tfrac13)$, and $Z$ has a least element $z_-$ and a greatest element $z_+$ in this interval, with $z_+-z_-<\tfrac23$. Since $z_\pm$ are not at circular distance $\ge\tfrac13$, $z_+-z_-<\tfrac13$. So $Z\subset[z_-,z_+]$, and $I$ is the complementary open arc.
+
+\emph{Step 4 (rotation law).} Let $F_1=H-\omega^{-1}H(\cdot+\tfrac13)=H(1-\Phi)$. Its coefficient at $f$ is $c_f(1-\omega^{f-1})$, which vanishes for $f\equiv1\pmod3$, so $F_1$ has Fourier support in $1-b+q\Z$ and $F_1(v+1/q)=e^{2\pi i(1-b)/q}F_1(v)$. If $F_1$ vanished anywhere, it would vanish on a coset of $\tfrac1q\Z$, and since $1/q\le\tfrac16<|I|$ at a point of $I$, where $\Phi=1$, a match. So $F_1$ is nowhere zero. A continuous lift $A_1$ of $\arg F_1$ on $\R$ has $A_1(v+1/q)-A_1(v)$ constant, equal to $w/q$, with $w=\operatorname{wind}F_1\equiv1-b\pmod q$. Since $3\le b-1$ and $q-(b-1)=r-2-b\ge b-1$, $|w|\ge b-1$.
+
+\emph{Step 5 (range of $\alpha$).} Let $\alpha$ attain its minimum at $v_-$ and its maximum at $v_+$, let $\ell\in(0,1)$ be the forward distance from $v_-$ to $v_+$ (if $\alpha$ is constant there is nothing to prove), and let $R_\alpha=\max\alpha-\min\alpha$. The arc $[v_-,v_-+\ell]$ rises $rR_\alpha+\Delta\ell<2b$. If $\Delta\ge0$ this gives $rR_\alpha<2b$. If $\Delta<0$ it gives $rR_\alpha<2b-\Delta\ell=(r-b)+\Delta(1-\ell)\le r-b$. So $R_\alpha<\max(2b,r-b)/r$.
+
+\emph{Step 6.} Let $k=\lfloor2q/3\rfloor$, so $k/q\le\tfrac23<|I|$, and take $[v,v+k/q]\subset I$. On $I$, $\Phi\notin(0,\infty)$, and a fortiori $\Phi\notin[1,\infty)$. So the principal argument $\mu=\operatorname{Arg}(1-\Phi)\in(-\tfrac12,\tfrac12)$ is continuous on $I$, and $\alpha+\mu$ differs from $A_1$ by a constant there. Therefore
+\[
+\frac{k|w|}q=\big|A_1(v+\tfrac kq)-A_1(v)\big|\le R_\alpha+\big|\mu(v+\tfrac kq)-\mu(v)\big|<\frac{\max(2b,r-b)}r+1 .
+\]
+
+\emph{Step 7.} We show that this is impossible, using $k\ge(2q-2)/3$ and $q\ge6$. If $b\ge5$, then $k|w|/q\ge4(2q-2)/(3q)>2$, while the right side is less than $2$ because $2b<r$. If $b=4$ and $r=9$, then $k|w|/q\ge4\cdot3/6=2>1+\tfrac89$. If $b=4$ and $r=11$, then $k|w|/q\ge15/8>19/11$. If $b=4$ and $r\ge13$, then $k|w|/q\ge3k/q\ge2-2/q>2-4/r$, which is the right side. So Step~2 applies.
+\end{proof}
+
+\begin{theorem}[Chamber $j=2$]\label{thm:oddC}
+Let $j=2$ and let $H$ be admissible. Then for every regular $\varphi$, $U(\varphi)\ge b/d_0$ and $L(\varphi)\ge2(r-b)/d_0$.
+\end{theorem}
+\begin{proof}
+Here $\Delta=3b-2r<0$, and $L=U-\Delta/d_0$, so the two bounds are equivalent.
+
+\emph{Step 0.} If some arc of length in $(0,1)$ rises at least $b$, we are done by Lemma~\ref{lem:count}(c). Otherwise, using complements, for all $s$ and all $t\in[0,1]$,
+\begin{equation}\label{eq:window}
+\frac{|\Delta|t-2(r-b)}r<\alpha(s+t)-\alpha(s)<\frac{|\Delta|t+b}r .
+\end{equation}
+For $t=0$ and $t=1$ this holds because $-2(r-b)<0$, $b>0$ and $-2(r-b)<\Delta<b$.
+
+\emph{Step 1.} Put $\psi(v)=\alpha(v+\tfrac13)-\alpha(v)-\tfrac23$ and $\Phi(v)=\omega^{-2}H(v+\tfrac13)/H(v)$, so $\arg\Phi=\psi\bmod1$. The arc $[v,v+\tfrac13]$ rises $r\psi(v)+b$, so \eqref{eq:window} gives $\psi(v)\in(-2+b/r,0)$ for every $v$. A match ($\Phi(v)\in(0,\infty)$) therefore has $\psi(v)=-1$, and its arc drops exactly $r-b$.
+
+\emph{Step 2.} Two matches at directed distance in $[\tfrac13,\tfrac23]$ give two arcs with disjoint interiors, each dropping $r-b$, a multiple of $d_0$. Lemma~\ref{lem:count}(c) gives $L\ge2(r-b)/d_0$.
+
+\emph{Step 3.} Otherwise the match set $\{\psi=-1\}$, which is closed since $\psi$ is continuous, misses an open arc $I$ with $|I|>\tfrac23$, exactly as in Step~3 of Theorem~\ref{thm:oddB}.
+
+\emph{Step 4.} On $I$, $\psi$ is continuous and never $-1$, so either $\psi\in(-1,0)$ on all of $I$ or $\psi\in(-2+b/r,-1)$ on all of $I$. Take $v$ with $v,v+\tfrac13\in I$. Since $\alpha$ is periodic, $\psi(v)+\psi(v+\tfrac13)+\psi(v+\tfrac23)=-2$. In the second case $\psi(v+\tfrac23)>0$, contradicting Step~1. So $\psi\in(-1,0)$ on $I$.
+
+\emph{Step 5 (sandwich).} Let $F_2=H-\omega^{-2}H(\cdot+\tfrac13)=H(1-\Phi)$. On $I$, $\Phi\notin[1,\infty)$, so $\mu=\operatorname{Arg}(1-\Phi)\in(-\tfrac12,\tfrac12)$ is continuous. Now $-\Phi=|\Phi|e^{2\pi i(\psi+1/2)}$ with $\psi+\tfrac12\in(-\tfrac12,\tfrac12)$, so $1-\Phi$ is the sum of two vectors with arguments $0$ and $\psi+\tfrac12$, in an open half-turn. Hence $\mu$ lies between $0$ and $\psi+\tfrac12$. The function $\chi=\alpha+\mu$ is a continuous lift of $\arg F_2$ on $I$, and $\chi(v)$ lies between $\alpha(v)$ and $\alpha(v)+\psi(v)+\tfrac12=\alpha(v+\tfrac13)-\tfrac16$.
+
+\emph{Step 6 (rotation law).} The coefficient of $F_2$ at $f$ is $c_f(1-\omega^{f-2})$, so $F_2$ has Fourier support in $2-b+q\Z$, and $F_2(v+1/q)=e^{2\pi i(2-b)/q}F_2(v)$. If $F_2$ vanished anywhere (in particular if $F_2\equiv0$), it would vanish at a point of $I$, where $\Phi=1$, a match. So $F_2$ is nowhere zero, with winding $w\equiv2-b\pmod q$, and every continuous lift of $\arg F_2$ increases by exactly $w/q$ over each interval of length $1/q$. On an interval inside $I$, $\chi$ is such a lift plus a constant. Since $2\le b-2<q$, either $w\le2-b$ or $w\ge q+2-b=r-1-b$.
+
+\emph{Step 7.} Let $k=\lfloor2q/3\rfloor$ and $L_0=k/q\in[\tfrac13,\tfrac23]$, and take $[v,v+L_0]\subset I$. Put $x=\alpha(v)$, $y=\alpha(v+\tfrac13)-\tfrac16$, $x'=\alpha(v+L_0)$ and $y'=\alpha(v+L_0+\tfrac13)-\tfrac16$. By Steps 5 and 6,
+\[
+\min(x',y')-\max(x,y)\ \le\ \frac{kw}q=\chi(v+L_0)-\chi(v)\\le\ \max(x',y')-\min(x,y).
+\]
+The four differences $x'-x$, $y'-y$, $y'-x$ and $x'-y$ are increments of $\alpha$ over gaps $L_0$, $L_0$, $L_0+\tfrac13$ and $L_0-\tfrac13$, all in $[0,1]$, shifted by $0$, $0$, $-\tfrac16$ and $+\tfrac16$. Since $|\Delta|/(3r)-\tfrac16=(r-2b)/(2r)>0$, the smallest of the four lower bounds from \eqref{eq:window} is the one for $x'-y$, and the largest upper bound is the one for $y'-x$. Hence
+\[
+\frac{|\Delta|(L_0-\frac13)-2(r-b)}r+\frac16\ <\ \frac{kw}q\ <\ \frac{|\Delta|(L_0+\frac13)+b}r-\frac16 .
+\]
+If $w\le2-b$, the left inequality gives $-k(b-2)/q>\dots$. Multiplying by $qr$ and using $|\Delta|=2r-3b$, $|\Delta|k+k(b-2)r=kbq$ and $|\Delta|/3+2(r-b)-r/6=5r/2-3b$, this is equivalent to $b(k+3)<5r/2$. But $k+3\ge(2q-2)/3+3=(2r+1)/3$, so $b(k+3)\ge4(2r+1)/3>5r/2$. If $w\ge r-1-b$, the right inequality gives $k(r-1-b)/q<\dots$. Using $k(r-1-b)r-|\Delta|k=kq(r-b)$ and $|\Delta|/3+b-r/6=r/2$, this is equivalent to $k(r-b)<r/2$. But $k\ge4$ and $r-b>r/2$. Both cases are impossible, so Step~2 applies.
+\end{proof}
+
+Theorem~\ref{thm:oddA} is the special case of Theorems~\ref{thm:oddB} and~\ref{thm:oddC} with even spectrum. Both bounds are attained numerically at $(r,b)=(11,4)$: by $H(v)=z-0.8z^{-2}-0.3z^{-3}$ for $j=1$ ($U=8$) and by $H(v)=z^2-z^{-1}+z^{-2}/5$ for $j=2$ ($U=4$, $L=14$), where $z=e^{2\pi iv}$ and $d_0=1$.
+
+\begin{theorem}\label{thm:oddD}
+Let $r$ be odd, $a=3$ and $4\le b\le(r-1)/2$, and let $(G_1,G_2)$ be a monotone pair whose residuals $\gamma_c$ are nowhere zero. Then $\Delta\equiv3b\pmod r$, and every regular $E_b$-axis ray satisfies \eqref{eq:H}, $(r-b)P+bM\ge3b(r-b)$, and hence $N\ge3b$. In chamber $j=1$ ($\Delta=3b-r$), $P\ge2b$ and $M\ge r-b$. In chamber $j=2$ ($\Delta=3b-2r$), $P\ge b$ and $M\ge2(r-b)$. If $3\mid r$ and $3\mid b$, neither chamber occurs. By Remark~\ref{rem:persist}, the same counts hold on a neighbourhood of the ray that depends on the pair.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:normal}, $\Delta\equiv3b\pmod r$. By Lemmas~\ref{lem:chamber} and~\ref{lem:Hcover}, it suffices to prove the bounds in chambers $j=1,2$.
+
+If $3\nmid r$, then $g=1$. By Lemma~\ref{lem:normal}(i), $H$ is admissible, and $\gcd(\Delta,r)=\gcd(3b,r)=\gcd(b,r)=d_0$. Lemma~\ref{lem:count}(a) gives $P=d_0U$ and $M=d_0L$, and Theorems~\ref{thm:oddB} and~\ref{thm:oddC} apply.
+
+If $r=3R$, use Lemma~\ref{lem:normal}(ii). If $3\mid b$, then $3\mid q$ puts $j-b+q\Z$ inside $j+3\Z$, so $G(v)=e^{2\pi ijv}K(3v)$ with $K$ nowhere zero, and $\operatorname{wind}G\equiv j\not\equiv0\pmod3$, a contradiction; so there is no interior chamber. If $3\nmid b$, then $G$ is admissible, Lemma~\ref{lem:count}(b) gives $P=d_0U$ and $M=d_0L$ with $d_0=\gcd(b,r)$ (which is $\gcd(\Delta,r)/3$, not $\gcd(\Delta,r)$), and Theorems~\ref{thm:oddB} and~\ref{thm:oddC} apply. Their proofs use only that $r$ is odd, $4\le b\le(r-1)/2$ and $q=r-3\ge6$. When $3\mid q$, we have $k=2q/3$, and in Step~7 of Theorem~\ref{thm:oddC} the gap $L_0+\tfrac13$ equals $1$, which \eqref{eq:window} covers.
+\end{proof}
+
+\begin{remark}
+For $a=2$ the only interior chamber is $j=1$, with $\Delta=2b-r$, and the analogue of Theorem~\ref{thm:oddD} ($P\ge b$, $M\ge r-b$ in the monotone model) has a shorter proof. Split $H=A+B$ into its odd- and even-frequency parts. The even frequencies of $1-b+(r-2)\Z$ form one class $e_0\not\equiv0\pmod{2(r-2)}$, so a nowhere-zero $B$ would have nonzero winding. Hence $B+sA$ vanishes for some $s\in(-1,1)$, which gives a point with $H(v+\tfrac12)=-tH(v)$, $t>0$. The function $\alpha(v+\tfrac12)-\alpha(v)$ is odd under $v\mapsto v+\tfrac12$ and equals a half-integer there, so some half-period arc rises at least $r/2+\Delta/2=b$. Lemma~\ref{lem:count}(c) finishes the proof.
+\end{remark}
+
+\begin{remark}
+In floating-point tests, the conclusions held on $2400$ random admissible $H$ for $j=1$ and on $609$ random monotone pairs, including $3\mid r$, with the counts taken directly from the curves. The closing inequalities of Step~7 were also checked in exact arithmetic: for Theorem~\ref{thm:oddC} over all $(r,b)$ with $3\nmid r$ and $r\le1201$, and for both theorems over all $(r,b)$ with $3\mid r$, $3\nmid b$ and $r\le999$.
+\end{remark}
+
+\begin{remark}[What is not covered]\label{rem:oddnot}
+Theorem~\ref{thm:oddD} is a statement about the monotone model at $E_b$-axis rays and nearby rays, with $a=3$. It does not cover the following.
+\begin{itemize}
+\item Pairs whose $E_a$-projections backtrack. The sign rule survives there, but the two-progression normal form of Lemma~\ref{lem:normal} does not. In particular we do not claim \eqref{eq:H} for the polygons of actual cycles.
+\item General mixed rays $y=(y_a,y_b)$, $y_a\ne0$, far from the axis. There is no matching circle there. Numerically, at $a=2$ the minimum of $N$ over rays is attained at interior mixed rays where every axis count is larger, so continuity from the axis cannot give it.
+\item $a\ge4$, where the floor $(a-j)b$ seems to need $a-j$ spread matches.
+\item More than two planes, and $d\ge2$.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[A conditional route to collapse]\label{rem:oddcond}
+Let $r$ be odd and $m=(r-1)/2$. Suppose that for $m$ cycles with generic labels, the cones $\R_{\ge0}\{c(v):v\in s\}$ over the maximal faces $s$ of their join cover a dense subset of $W_r$; that is, $N(y)\ge1$ for generic $y$. Then every affine map $f:C_{2r}^{*(m+1)}\to\R$ collapses an orbit. Indeed, non-collapse is an open condition on the labels (finitely many compact hulls missing $0$), so we may assume the labels generic. The finitely many closed cones then cover all of $W_r$. For a vertex $w$ of the last cycle, $-c(w)=\sum_{v\in s}\mu_vc(v)$ with $\mu_v\ge0$ for some face $s$ of the first $m$ cycles. Normalising, $0\in\conv(\{c(w)\}\cup\{c(v):v\in s\})$, which lies in a maximal face of the full join, so Lemma~\ref{lem:face} gives a collapse.
+
+The hypothesis is an $m$-plane statement for all configurations and all rays. The natural quantitative form is $(r-B)P+BM\ge(r-B)\prod_{h\in S}h$ for a plane set $S$ with $B=\max S$; inequality~\eqref{eq:H} is the case $S=\{a,b\}$. This form is proved for one plane and for direct sums of blocks that each satisfy it, and it is supported numerically for $m=2,3$. A degree argument cannot give even $N\ge1$ here, because $m!\equiv0\pmod r$, for instance when $r=pq$ with distinct odd primes $p,q$. Theorem~\ref{thm:oddD} is a two-plane case in a restricted model; no proved implication leads from it to the hypothesis above.
+\end{remark}

@@ -32,7 +32,7 @@ Frick \cite[\S4]{F17} and Blagojevi\'c, Frick and Sadovek \cite[\S9.1]{BFS} also
 Let $r$ be divisible by $2p$ for some odd prime $p\le61$, $d\ge1$, and $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$ (so $n=2k-1\ge(r-1)d$). There is an affine map $f:C_{2r}^{*k}\to\R^d$ with integer vertex labels that collapses no $\Z/r$-orbit.
 \end{theorem}
 
-The base case $r=6$, $d=1$, $k=3$ (Theorem~\ref{thm:six}) is an explicit table of $36$ small integers, certified by an exact signed-minor computation over the $1728$ maximal faces. The base case $r=10$, $d=1$, $k=5$ (Theorem~\ref{thm:ten}) is a table of $100$ integers of absolute value at most $100$, certified the same way over $320{,}000$ face representatives. The base case $r=14$, $d=1$, $k=7$ (Theorem~\ref{thm:fourteen}) has three explicit seed cycles with labels in two Fourier planes and the sign line, and four cosine cycles; it is certified by one separating vector for each of $1568$ seed faces, with rigorous error bounds. The base cases $r=2p$ for the primes $11\le p\le61$ (Theorem~\ref{thm:twop}) have the same shape as $r=14$, each certified by one separating vector per seed face. The lift to $r=sm$, $s=2p$ (Theorem~\ref{thm:lift}), adds one cosine cycle for each Fourier frequency the seed does not reach.
+The base case $r=6$, $d=1$, $k=3$ (Theorem~\ref{thm:six}) is an explicit table of $36$ small integers, certified by an exact signed-minor computation over the $1728$ maximal faces. The base case $r=10$, $d=1$, $k=5$ (Theorem~\ref{thm:ten}) is a table of $100$ integers of absolute value at most $100$, certified the same way over $320{,}000$ face representatives. The base case $r=14$, $d=1$, $k=7$ (Theorem~\ref{thm:fourteen}) has three explicit seed cycles with labels in two Fourier planes and the sign line, and four cosine cycles; it is certified by one separating vector for each of $1568$ seed faces, with rigorous error bounds. The base cases $r=2p$ for the primes $11\le p\le61$ (Theorem~\ref{thm:twop}) have the same shape as $r=14$, each certified by one separating vector per seed face. The lift to $r=sm$, $s=2p$ (Theorem~\ref{thm:lift}), adds one cosine cycle for each Fourier frequency the seed does not reach. Section~\ref{sec:odd} proves, for odd $r$ and in a restricted model, a two-plane covering inequality, and Section~\ref{sec:steep} shows why a natural class of seeds at $r=2p$ fails once $p$ is large.
 
 \section{Setup and the face criterion}
 Let $C_{2r}$ be the cycle with vertices $j\in\Z_{2r}$ and edges $\{j,j+1\}$, and let $C_{2r}^{*k}$ be the join of $k$ copies, with vertices $(c,j)$, $1\le c\le k$. The generator $t$ acts on each factor by $j\mapsto j+2$; this is a free $\Z/r$-action. The maximal faces $s$ consist of one edge from each cycle and have $2k$ vertices. An \emph{affine map} $f:C_{2r}^{*k}\to\R^d$ is given by arbitrary vertex labels $f(v)\in\R^d$, extended affinely over each face. It \emph{collapses an orbit} if $f(x)=f(tx)=\dots=f(t^{r-1}x)$ for some point $x$.
@@ -284,6 +284,9 @@ Let $s=2p$ for an odd prime $p\le61$, $r=sm$, $d\ge1$, and $\lceil((r-1)d+1)/2\r
 \end{proof}
 Theorem~\ref{thm:main} is Theorem~\ref{thm:lift}. For $r=6$ the range is $\lceil(5d+1)/2\rceil\le k\le3d$; for $d=1$ it is $k=3$ alone.
 
+\input{sec_odd}
+\input{sec_steep}
+
 \section{Remarks and open cases}
 \begin{remark}[Upper bound, all $r$]\label{rem:cc}
 For every $r\ge2$ and $d\ge1$, every affine map $C_{2r}^{*k}\to\R^d$ collapses an orbit once $k\ge(r-1)d+1$. Choose a vertex $v_c$ in each of $(r-1)d+1$ distinct cycles and put $S_c=\{D(t^iv_c):i\in\Z_r\}\subset\R^{(r-1)d}$. For each $m$, $\frac1r\sum_i\big(f(t^{i+m}v_c)-f(t^iv_c)\big)=0$, so $0\in\conv S_c$. By the colourful Carath\'eodory theorem \cite{Bar} there are indices $i_c$ with $0\in\conv\{D(t^{i_c}v_c)\}$. These vertices lie in distinct cycles, so they span a simplex of the join; Lemma~\ref{lem:face}, applied to any maximal face containing it, gives a collapsed orbit. For $r=6$ and $d=1$, these bounds leave $k=4,5$ unresolved.
@@ -305,6 +308,7 @@ The constructions, the proofs and the computer checks were developed with the as
 \bibitem{BG} S.~Basu and S.~Ghosh, \emph{Equivariant maps related to the topological Tverberg conjecture}, arXiv:1510.01470.
 \bibitem{BFS} P.~V.~M. Blagojevi\'c, F.~Frick and N.~Sadovek, \emph{The admissible-prescribable conjecture}, arXiv:2612.02152, December 2026.
 \bibitem{F17} F.~Frick, \emph{On affine Tverberg-type results without continuous generalization}, arXiv:1702.05466, 2017.
+\bibitem{MS} J.~W.~Milnor and J.~D.~Stasheff, \emph{Characteristic Classes}, Annals of Math. Studies 76, Princeton Univ. Press, 1974.
 \bibitem{Oz} M.~\"Ozaydin, \emph{Equivariant maps for the symmetric group}, unpublished preprint, University of Wisconsin--Madison, 1987.
 \end{thebibliography}
 \end{document}
