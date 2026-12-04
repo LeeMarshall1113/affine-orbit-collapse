@@ -6,7 +6,7 @@ v(c,j)=\big((A+iB)e^{-iqh},\ (C+iD)e^{-2iqh},\ E(-1)^q\big)\in\mathbb C^2\times\
 The map $\mathcal R(z_1,z_2,t)=(e^{-ih}z_1,e^{-2ih}z_2,-t)$ sends $v(c,j)$ to $v(c,j+2)$. A maximal face of $C_{4p}^{*3}$ is \emph{bad} if $0$ lies in the convex hull of its six vectors, and a \emph{seed} is a choice of rows with no bad face. This section shows that a natural continuum-limit class of rows cannot give seeds for large $p$. The theorem excludes the fixed-parameter steep class for $p\ge p_0$. The small-$p$ observations below are numerical.
 
 \subsection{The steep class}
-Fix real vectors $u=(u_1,u_2)$, $x=(x_1,x_2)$ and $x'=(x_1',x_2')$ with $u_1\ne0$, real drifts $\eta_{c,e}\in\R^2$, and sign amplitudes $E_{c,e}$ with $E_{1,0}=E_{1,1}$, all independent of $p$. The \emph{real-leading class} consists of the rows
+Fix real vectors $u=(u_1,u_2)$, $x=(x_1,x_2)$ and $x'=(x_1',x_2')$ with $u_1\ne0$, real drifts $\eta_{c,e}\in\R^2$, and sign amplitudes $E_{c,e}$, all independent of $p$. The \emph{real-leading class} consists of the rows
 \[
 (A+iB,\ C+iD)_{c,e}=\ell_{c,e}+ih\,\eta_{c,e},\qquad\text{with}\qquad
 \begin{aligned}
@@ -31,7 +31,7 @@ Let $X=C_{4p}^{*3}$ with its join simplicial structure, let $t$ act on all three
 \[
 \partial\Gamma_{\mathrm{ph}}=\gamma_1*(2,0)*\mathcal H_{\mathrm{ph}}+\gamma_1*(2,2)*\mathcal H_{\mathrm{ph}}+\gamma_1*\mathcal P*\{(3,p),(3,3p+1)\}.
 \]
-Let $\pi:X\to Q=X/\langle t\rangle$ be the quotient. The action is free, since each cycle is rotated without fixed points, so $Q$ inherits a $\Delta$-complex structure. Because $t^{-1}$ maps $\gamma_1$ to itself, $\pi_\#\big(\gamma_1*(2,2)*e\big)=\pi_\#\big(\gamma_1*(2,0)*t^{-1}e\big)$ for each edge $e$. Hence
+Let $\pi:X\to Q=X/\langle t\rangle$ be the quotient. The action is free, since each cycle is rotated without fixed points, so $Q$ inherits a $\Delta$-complex structure (orient each cycle edge as $j\to j+1$ and order the join vertices by cycle; $t$ preserves these orderings). Because $t^{-1}$ maps $\gamma_1$ to itself, $\pi_\#\big(\gamma_1*(2,2)*e\big)=\pi_\#\big(\gamma_1*(2,0)*t^{-1}e\big)$ for each edge $e$. Hence
 \[
 \partial\,\pi_\#\Gamma_{\mathrm{ph}}=\pi_\#\big(\gamma_1*(2,0)*(\mathcal H_{\mathrm{ph}}+t^{-1}\mathcal H_{\mathrm{ph}})\big)+\pi_\#\big(\gamma_1*\mathcal P*\{(3,p),(3,3p+1)\}\big).
 \]
@@ -48,7 +48,7 @@ It has three properties.
 \item[(c)] Suppose the zeros of $s$ on $K_{\mathrm{ph}}$ are finitely many points $z_i$, each in the interior of a $5$-simplex $\sigma_i$ of $\pi_\#\Gamma_{\mathrm{ph}}$, and each transverse: in a local trivialisation, the derivative of $s$ along $\sigma_i$ at $z_i$ is invertible. Then $S_{\mathrm{ph}}$ is the number of zeros modulo $2$. Indeed, by excision the evaluation factors through $H_5(K_{\mathrm{ph}},K_{\mathrm{ph}}\setminus\{z_i\})\cong\bigoplus_iH_5(\sigma_i,\sigma_i\setminus z_i)$, where $\pi_\#\Gamma_{\mathrm{ph}}$ gives the generator of each summand. The Thom class restricts to the generator of $H^5(\R^5,\R^5\setminus0)$ on each fibre, so a transverse zero contributes $1$.
 \end{itemize}
 
-\emph{Step 3 (no zero over $B$ in the limit).} As $h\to0$, a zero of $f$ over $B$ would give $0=\lambda y+\mu\xi+\nu c$ with $\lambda,\mu,\nu\ge0$ and $\lambda+\mu+\nu=1$, where:
+\emph{Step 3 (no zero over $B$ at frozen phases).} Consider the comparison point obtained by freezing phases as in Step~4. For a point of $\pi^{-1}(B)$ it has the form $\lambda y+\mu\xi+\nu c$ with $\lambda,\mu,\nu\ge0$ and $\lambda+\mu+\nu=1$, where:
 \begin{itemize}
 \item $y=(u_1e^{-i\theta},u_2e^{-2i\theta},\cdot)$ is a point of cycle $1$;
 \item $\xi$ is a point of $\mathcal P$, with real planar part $(\xi_1,\xi_2)$, a convex combination of $x$ and $x'$;
@@ -58,11 +58,11 @@ Since the steep set $\{(s_1,s_2):s_2-\kappa|s_1|\ge m\}$ is convex, $\xi_2\ge m+
 
 \emph{Step 4 (finite $p$).} Replacing a cycle-$1$ edge by the phase of its first endpoint, $\mathcal P$ by phase $0$, and a cut point by phase $\pm\pi/2$ moves phases by at most $4h$. With $|e^{ik\eta}-1|\le k|\eta|$ for $k=1,2$ and the drifts, each planar coordinate of each point, and so of each convex combination, moves by at most $h(8\Lambda+J)$. For $p\ge p_0$ this is less than $\delta$, so $f$ has no zero on $\pi^{-1}(B)$ and $S_0,S_\pi$ are defined.
 
-\emph{Step 5 (homotopy to an exact base).} Reindex cycle $1$ by $\mathcal R^p$ if necessary, so that $u_1>0$. Then move $u_2$ to $0$, which lowers $\kappa$ and keeps steepness, and interpolate linearly to the base point given by the rows, the same for both parities,
+\emph{Step 5 (homotopy to an exact base).} Reindex cycle $1$ by $\mathcal R^p$ if necessary, so that $u_1>0$. This replaces the rows of cycle $1$ by $(-(A+iB),\,C+iD,\,-E)$. The result stays in the class with the same constants. The new map is $f\circ\varphi$, where $\varphi$ rotates cycle $1$ alone by $2p$ positions. $\varphi$ commutes with $t$ and fixes $\gamma_1$, $\mathcal P$ and $\mathcal H_{\mathrm{ph}}$, hence $\Gamma_{\mathrm{ph}}$ and $B$. So it preserves $S_{\mathrm{ph}}$, and it maps bad faces bijectively to bad faces, preserving orbits and the representatives of Step~1. Then move $u_2$ to $0$, which lowers $\kappa$ and keeps steepness, and interpolate linearly to the base point given by the rows, the same for both parities,
 \[
 w_1=(1+ih/10,\,0,\,0),\qquad w_2=(1,\,1,\,0),\qquad w_3=(-1+ih/10,\,-1,\,1)
 \]
-in the coordinates $(A+iB,\,C+iD,\,E)$. Along this path $|u_1|\ge u_*$, the margin is at least $m_*$, $\kappa$ does not increase, and the constants stay within $M_*,\Lambda,J$. Steps 3 and 4 use neither the sign coordinate nor the relation between cycles $2$ and $3$, so the section has no zero over $B$ at any point of the path. By (a), $S_0$ and $S_\pi$ are constant along it.
+in the coordinates $(A+iB,\,C+iD,\,E)$. Along this path $|u_1|\ge u_*$, the margin is at least $m_*$, $\kappa$ does not increase, and the constants stay within $M_*,\Lambda,J$. Steps 3 and 4 do not use the sign coordinate, and the relation $\ell_{3,e}=-\ell_{2,e}$ they use is preserved by the linear interpolation, since the base rows also satisfy it. Since $\delta$ increases with $u_*$ and $m_*$ and decreases with $\kappa$ and $M_*$, the value of $\delta$ at every point of the path is at least its initial value, and $\Lambda$, $J$ do not increase, so the initial $p_0$ serves throughout. Hence the section has no zero over $B$ at any point of the path. By (a), $S_0$ and $S_\pi$ are constant along it.
 
 \emph{Step 6 (the base).} At the base, $v(1,j)=((1+ih/10)e^{-iqh},0,0)$, $v(2,j)=(e^{-iqh},e^{-2iqh},0)$ and $v(3,j)=((-1+ih/10)e^{-iqh},-e^{-2iqh},(-1)^q)$, so the even edges are degenerate. Let $\lambda_1y_1+\lambda_2y_2+\lambda_3y_3=0$ be a zero on $\Gamma_0+\Gamma_\pi$, with $y_c$ on cycle $c$.
 \begin{itemize}
@@ -74,7 +74,7 @@ Hence there are exactly two zeros, one on each of $\Gamma_0,\Gamma_\pi$, each wi
 \begin{itemize}
 \item The sign coordinate gives $\alpha_c=\alpha_{c'}$.
 \item The $E_2$-coordinate gives $\alpha_b+\alpha_{b'}e^{-2ih}=\alpha_c(1+e^{-2ih})$. Since $1$ and $e^{-2ih}$ are linearly independent over $\R$ for $p\ge3$, $\alpha_b=\alpha_{b'}=\alpha_c$.
-\item Write $-\Sigma=\kappa_1a^{(1)}+\kappa_2a'^{(1)}$, where $\kappa_1,\kappa_2>0$ because the ray meets the open chord. The $E_1$-coordinate gives $\alpha_a=2\alpha_b\kappa_1$ and $\alpha_{a'}=2\alpha_b\kappa_2$.
+\item The $E_1$-parts $a^{(1)},a'^{(1)}$ are nonzero with arguments differing by $h<\pi$, so they are linearly independent over $\R$. Write $-\Sigma=\kappa_1a^{(1)}+\kappa_2a'^{(1)}$, where $\kappa_1,\kappa_2>0$ because the ray meets the open chord. The $E_1$-coordinate gives $\alpha_a=2\alpha_b\kappa_1$ and $\alpha_{a'}=2\alpha_b\kappa_2$.
 \item Then $\sum\alpha_v=2\alpha_b(\kappa_1+\kappa_2+2)=0$ forces $\alpha_b=0$, and so every $\alpha_v=0$.
 \end{itemize}
 So the six vectors are affinely independent, $f$ is an affine isomorphism from that simplex onto its image, and the zero is transverse. By (c), $S_0=S_\pi=1$ at the base.
