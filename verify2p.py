@@ -1,6 +1,6 @@
-"""Rigorous check of the r = 22, 26, 34 seeds (same seed format and check as verify14.py). Pure Python.
+"""Rigorous check of the r = 2p seeds, 11 <= p <= 43 (same seed format and check as verify14.py). Pure Python.
 
-Run:  python verify2p.py     (reads cert22.json, cert26.json, cert34.json; under a minute)
+Run:  python verify2p.py     (reads cert{r}.json for r = 22..86; a few minutes)
 
 Each seed has three cycles C_{2r} with labels in E_1 + E_2 + L_{r/2}, given by integer coefficients exactly as in
 cert14.json. For each seed face with first edge start in {0, 1} the certificate gives an integer separator y; verify14.check
@@ -11,7 +11,7 @@ from verify14 import check
 
 here = os.path.dirname(os.path.abspath(__file__))
 good = True
-for r in (22, 26, 34):
+for r in (22, 26, 34, 38, 46, 58, 62, 74, 82, 86):
     cert = json.load(open(os.path.join(here, f'cert{r}.json')))
     ok, msg = check(cert)
     bad = json.loads(json.dumps(cert)); bad['coefficients'][1][0][4] *= -1
