@@ -21,7 +21,7 @@ r = 122 and r = 15) are left unresolved.
 
 ## Files
 
-- `paper.tex`, `paper.pdf`: the note (7 pages).
+- `paper.tex`, `paper.pdf`: the note (8 pages).
 - `verify.py`: exact check of the r = 6 base case. Pure Python, no dependencies, under a second.
 - `verify2p.py` and `cert22.json` … `cert118.json`: the same rigorous check for the r = 2p seeds, 11 ≤ p ≤ 59 prime (three seed cycles each; cosine cycles h = 3..p-1). Run `python verify2p.py` (about 10 s).
 - `verify14.py`, `cert14.json`: rigorous check of the r = 14 seed. Pure Python, no
