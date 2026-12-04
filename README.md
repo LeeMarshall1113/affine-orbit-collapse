@@ -19,9 +19,14 @@ coordinate join. The cases r = 2p for 11 ≤ p ≤ 61 use three seed cycles of t
 r = 14. The cases r = 2p for primes p ≥ 67 and r = pq for distinct odd primes (for example
 r = 134 and r = 15) are left unresolved.
 
+Two further sections record partial results. For odd r, a two-plane covering bound is proved in a
+restricted (monotone) model; the full covering inequality is posed as a question. For r = 2p, seeds of
+the real-leading steep class are shown to fail for all large p, which is why the certified seeds lie
+outside that class.
+
 ## Files
 
-- `paper.tex`, `paper.pdf`: the note (8 pages).
+- `paper.tex`, `paper.pdf`, `sec_odd.tex`, `sec_steep.tex`: the paper (19 pages).
 - `verify.py`: exact check of the r = 6 base case. Pure Python, no dependencies, under a second.
 - `verify2p.py` and `cert22.json` … `cert122.json`: the same rigorous check for the r = 2p seeds, 11 ≤ p ≤ 61 prime (three seed cycles each; cosine cycles h = 3..p-1). Run `python verify2p.py` (about 10 s).
 - `verify14.py`, `cert14.json`: rigorous check of the r = 14 seed. Pure Python, no
