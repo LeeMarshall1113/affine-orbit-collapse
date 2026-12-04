@@ -1,0 +1,59 @@
+\section{Collapse for $k\ge r-2$ when $d=1$}\label{sec:holds}
+Theorem~\ref{thm:six} shows that some affine map $C_{12}^{*3}\to\R$ collapses no $\Z/6$-orbit, and Remark~\ref{rem:cc} shows that every affine map $C_{12}^{*k}\to\R$ collapses one once $k\ge6$. This section closes the gap at $r=6$ and gives an upper bound for other even $r$. The argument needs the affine structure. By \cite{BG}, for every $r$ with two distinct prime divisors there are continuous maps that collapse no orbit, for every $k$.
+
+\begin{theorem}\label{thm:holds}
+Let $r\ge6$ be even, let $m=r/2-1$, and suppose $m!\not\equiv0\pmod r$. Then every affine map $C_{2r}^{*k}\to\R$ with $k\ge2m=r-2$ collapses a $\Z/r$-orbit. This applies to every $r=2p$ with $p$ an odd prime, since $(p-1)!\equiv-1\pmod p$. In particular, for $r=6$ and $d=1$ the affine statement fails at $k=3$ and holds for every $k\ge4$.
+\end{theorem}
+
+The hypothesis also holds at $r=8$, and fails at $r=12$ and $r=16$. At $r=10$ the theorem gives collapse for $k\ge8$, and Theorem~\ref{thm:ten} gives a counterexample at $k=5$. The cases $k=6,7$ remain open.
+
+\subsection{Cone maps}
+Let $d=1$, so that $f$ collapses an orbit iff $0\in\conv\{c(v):v\in s\}$ for some maximal face $s$ (Section~2). Write $W_r=A\oplus L_{r/2}$ with $A=E_1\oplus\dots\oplus E_m$, and write $\pi:W_r\to A$ and $h:W_r\to L_{r/2}\cong\R$ for the projections. Let $T$ be the action of $t$ on $W_r$. Identify each $E_j$ with $\mathbb C$ so that $T$ acts on $E_j$ as multiplication by $\zeta^j$, $\zeta=e^{2\pi i/r}$. Then $T$ preserves the orientation of $A$, and $h(Tw)=-h(w)$.
+
+For a cycle $c$ let $\gamma_c\subset W_r$ be the closed polygon through the vectors $c(c,j)$, $j\in\Z_{2r}$, in cyclic order. Since $c(t v)=Tc(v)$ and $t$ shifts the cycle by two vertices, $T\gamma_c=\gamma_c$. The polygon $\gamma_c$ is determined by the two vectors $x_c=c(c,0)$ and $y_c=c(c,1)$: its vertices are $T^qx_c$ and $T^qy_c$. Here $x_c$ and $y_c$ range independently over $W_r$, as the labels of the even and odd vertices vary.
+
+The cone on $\gamma_c$, parametrised radially, is a copy of $\R^2\cong\mathbb C$. Its two-dimensional cells are the cones on the edges of $\gamma_c$, and $t$ acts on it by a rotation through $1/r$ of a turn. For a set $B$ of $m$ cycles let
+\[
+F_B:\ \mathbb C^m=\prod_{c\in B}\operatorname{cone}(\gamma_c)\longrightarrow W_r,\qquad (s_cp_c)_{c\in B}\mapsto\sum_{c\in B}s_cp_c\quad(s_c\ge0,\ p_c\in\gamma_c),
+\]
+and $f_B=\pi\circ F_B:\mathbb C^m\to A$. The map $F_B$ is linear on each product of edge cones. It satisfies $F_B(\zeta z)=TF_B(z)$, where $\zeta$ acts diagonally on $\mathbb C^m$.
+
+\begin{lemma}\label{lem:generic}
+For labels outside a proper algebraic subset, $f_B$ vanishes only at $0$ for every set $B$ of $m$ cycles. Then $f_B$ and $F_B$ are proper, and the image of $F_B$ is closed.
+\end{lemma}
+\begin{proof}
+On a product of edge cones, $f_B$ is the linear map sending the $2m$ coordinate rays to the vectors $\pi T^{a_c}x_c$ and $\pi T^{b_c}y_c$ for $c\in B$, with exponents fixed by the cell. These $2m$ vectors involve independent parameters $x_c,y_c$, and $\pi T^{a}$ maps $W_r$ onto $A$. So the determinant of these vectors is a nonzero polynomial in the labels. Away from its zero set, $f_B$ is injective on every cell and therefore vanishes only at $0$. Then $|f_B(z)|\ge\epsilon|z|$ for some $\epsilon>0$ by homogeneity and compactness of the unit sphere. Hence $f_B$ and $F_B$ are proper, and the image of a proper map is closed.
+\end{proof}
+
+\begin{lemma}\label{lem:degree}
+Under Lemma~\ref{lem:generic}, the degree $D_B$ of $f_B:\mathbb C^m\setminus0\to A\setminus0$ satisfies $D_B\equiv\pm m!\pmod r$. The sign depends only on the orientation conventions. In particular $D_B$ is nonzero, and even because $m\ge2$.
+\end{lemma}
+\begin{proof}
+The map $\phi(z)=(z_1,z_2^2,\dots,z_m^m)$ from $\mathbb C^m=\bigoplus_{c}\operatorname{cone}(\gamma_c)$ to $A=E_1\oplus\dots\oplus E_m$ is equivariant: $\phi(\zeta z)=(\zeta^jz_j^j)_j$. It has degree $m!$ on the unit sphere. The action of $\Z/r$ on the source sphere $S^{2m-1}$ is free, and both actions preserve orientation. Join $f_B/|f_B|$ to $\phi/|\phi|$ by an equivariant homotopy $S^{2m-1}\times[0,1]\to A$, transverse to $0$. Its zeros come in free orbits of size $r$, and all points of one orbit have the same local sign. So the two degrees differ by a multiple of $r$.
+\end{proof}
+
+At $r=6$ this gives $D_B\equiv\pm2\pmod6$. On $2400$ random pairs of cycles we found degrees in $\{-10,-4,2,8,14,20\}$.
+
+\subsection{Heights over a fibre}
+Fix $B$ satisfying Lemma~\ref{lem:generic}. For $x=(a,\tau)\in A\oplus\R$ not in the image of $F_B$, let $I_B(x)$ be the local degree of $f_B$ at $a$ on the open set $\{z:h(F_B(z))<\tau\}$. It is well defined: $f_B^{-1}(a)$ is compact, and it contains no point of height $\tau$, since such a point would map to $x$. Because the image of $F_B$ is closed, $I_B$ is locally constant on its complement. The preimages of $a$ of height below $\tau$ and those above $\tau$ together carry the full degree, so
+\begin{equation}\label{eq:half}
+I_B(Tx)=D_B-I_B(x).
+\end{equation}
+Indeed, $f_B^{-1}(Ta)=\zeta f_B^{-1}(a)$, and $\zeta$ preserves orientation while $h\circ F_B\circ\zeta=-h\circ F_B$. So $I_B(Tx)$ is the local degree at $a$ on $\{h\circ F_B>\tau\}$. Consequently, if $S$ is a connected $T$-invariant set disjoint from the image of $F_B$, then $I_B\equiv D_B/2$ on $S$.
+
+\subsection{Proof of Theorem~\ref{thm:holds}}
+Restricting to $r-2$ of the cycles, we may assume $k=2m$: a collapsed orbit of a restriction is one of the original map. First assume that the labels satisfy Lemma~\ref{lem:generic}. Split the cycles into two blocks $B_1,B_2$ of $m$ cycles each. Put $F=F_{B_1}$ and $G=-F_{B_2}$. Then $G$ satisfies the conclusions of Lemma~\ref{lem:generic} and is equivariant in the same way. Its degree is $D_{B_2}$, because $-1$ on $\R^{2m}$ preserves orientation, so~\eqref{eq:half} holds for $G$ as well.
+
+If $F(z)=G(w)\ne0$, then $\sum_{c\in B_1}s_cp_c+\sum_{c\in B_2}s_cp_c=0$ with weights $s_c\ge0$ not all zero. After normalising, this is a point of $\conv\{c(v):v\in s\}$ equal to $0$, for a maximal face $s$ through the points $p_c$, so $f$ collapses an orbit. Suppose there is no such common point. The set $\operatorname{im}G\setminus0$ is connected, as the image of $\mathbb C^m\setminus0$. It is $T$-invariant and disjoint from $\operatorname{im}F$, so $I_F\equiv D_{B_1}/2\neq0$ on it. Symmetrically, $I_G\equiv D_{B_2}/2\ne0$ on $\operatorname{im}F\setminus0$.
+
+Fix $a\in A\setminus0$. The fibres $f^{-1}(a)$ and $g^{-1}(a)$ are compact, and they are nonempty because the degrees are nonzero. Let $\tau_0$ be the least height $h$ attained on $F(f^{-1}(a))\cup G(g^{-1}(a))$, and put $x_0=(a,\tau_0)$. If $x_0\in\operatorname{im}G$, then no point of $f^{-1}(a)$ has height below $\tau_0$, so $I_F(x_0)=0$. This contradicts $I_F(x_0)=D_{B_1}/2$. If $x_0\in\operatorname{im}F$, the same argument applies with $F$ and $G$ exchanged. So $f$ collapses an orbit for generic labels.
+
+For arbitrary labels, take generic labels converging to them. Each generic map has a maximal face $s$ and weights $\lambda$ in the standard simplex with $\sum_{v\in s}\lambda_vc(v)=0$. There are finitely many faces, so we may pass to a subsequence on a fixed face along which the weights converge. The limit weights give $0\in\conv\{c(v):v\in s\}$ for the original labels.\qed
+
+\begin{remark}
+The argument needs two blocks of $m$ cycles, so that each projected block map is a map $\R^{2m}\to A=\R^{2m}$ with a degree. At $r=6$ and $k=3$ one block would be a single cycle, which carries no degree to $A\cong\R^4$. This is consistent with Theorem~\ref{thm:six}. At $r=4$, $m=1$ and $D_B$ is odd, so no connected $T$-invariant set avoids $\operatorname{im}F$. Then~\eqref{eq:half} has no integer solution, so $\operatorname{im}G\setminus0$ must meet $\operatorname{im}F$, and the same argument gives collapse for $r=4$, $d=1$, $k\ge2$.
+\end{remark}
+
+\begin{remark}
+We checked the theorem numerically at $r=6$, $k=4$. A linear program found an explicit collapsed orbit for each of $1200$ random affine maps $C_{12}^{*4}\to\R$. Annealing four cycles to minimise the number of maximal faces carrying a collapsed orbit never went below $180$ of the $3456$ face representatives.
+\end{remark}
