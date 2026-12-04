@@ -8,22 +8,22 @@ Let Z/r act on the cycle C_{2r} by rotating it through two vertices. Frick
 map C_{2r}^{*k} → R^d collapses a Z/r-orbit once 2k − 1 ≥ (r − 1)d. Both ask whether the affine
 conclusion holds when r has at least two distinct prime divisors.
 
-**Result.** For every r divisible by 2p for some odd prime p ≤ 43, every d ≥ 1 and every k with
+**Result.** For every r divisible by 2p for some odd prime p ≤ 47, every d ≥ 1 and every k with
 ⌈((r − 1)d + 1)/2⌉ ≤ k ≤ rd/2, there is an affine map C_{2r}^{*k} → R^d with integer vertex labels
-that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by 2p for some odd prime p ≤ 43.
+that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by 2p for some odd prime p ≤ 47.
 
 The base cases are explicit: r = 6, d = 1, k = 3 (36 small integers), r = 10, d = 1, k = 5
 (100 integers, |label| ≤ 100) and r = 14, d = 1, k = 7 (three seed cycles given by 30 integer
 Fourier coefficients, plus four cosine cycles). The general case follows from a Fourier lift and a
-coordinate join. The cases r = 2p for 11 ≤ p ≤ 43 use three seed cycles of the same shape as
-r = 14. The cases r = 2p for primes p ≥ 47 and r = pq for distinct odd primes (for example
-r = 94 and r = 15) are left unresolved.
+coordinate join. The cases r = 2p for 11 ≤ p ≤ 47 use three seed cycles of the same shape as
+r = 14. The cases r = 2p for primes p ≥ 53 and r = pq for distinct odd primes (for example
+r = 106 and r = 15) are left unresolved.
 
 ## Files
 
 - `paper.tex`, `paper.pdf`: the note (7 pages).
 - `verify.py`: exact check of the r = 6 base case. Pure Python, no dependencies, under a second.
-- `verify2p.py` and `cert22.json` … `cert86.json`: the same rigorous check for the r = 2p seeds, 11 ≤ p ≤ 43 prime (three seed cycles each; cosine cycles h = 3..p-1). Run `python verify2p.py` (about 10 s).
+- `verify2p.py` and `cert22.json` … `cert94.json`: the same rigorous check for the r = 2p seeds, 11 ≤ p ≤ 47 prime (three seed cycles each; cosine cycles h = 3..p-1). Run `python verify2p.py` (about 10 s).
 - `verify14.py`, `cert14.json`: rigorous check of the r = 14 seed. Pure Python, no
   dependencies, under a second.
 - `verify10.py`: exact check of the r = 10 base case. Pure Python, no dependencies; about
