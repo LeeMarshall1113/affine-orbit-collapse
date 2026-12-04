@@ -26,7 +26,7 @@ Let $\Z/r$ act on the cycle $C_{2r}$ by rotation through two vertices. Frick (20
 \section{Introduction}
 For a prime $r$, the Bourgin--Yang type theorem of \cite[Thm.~9.7]{BFS} says that every continuous map from the $r$-fold deleted join $[r]^{*(n+1)}$ to $\R^d$ collapses some $\Z/r$-orbit to one point once $n\ge(r-1)d$. For composite $r\ge4$, continuous counterexamples exist at $n=(r-1)d$ for $d\ge3$ by \"Ozaydin's equivariant-map construction \cite{Oz}, as stated in \cite[Thm.~9.8]{BFS}. For $r$ with at least two distinct prime divisors, Basu and Ghosh \cite{BG} give counterexamples for every $n,d\ge1$. In the affine category, collapse is forced for every $r\ge2$ when $n\ge(r-1)d$ \cite[Thm.~4.2]{F17}, \cite[Thm.~9.5]{BFS}.
 
-Frick \cite[\S4]{F17} and \cite[\S9.1]{BFS} also consider the subcomplex $C_{2r}^{*k}\subset[r]^{*(n+1)}$, $n+1=2k$, where $C_{2r}$ is the cycle on $2r$ vertices and a generator $t$ of $\Z/r$ rotates it by two vertices. Since $C_{2r}^{*k}\cong S^{2k-1}$ is $(n-1)$-connected, continuous maps $C_{2r}^{*k}\to\R^d$ collapse an orbit for prime $r$ and $n\ge(r-1)d$. Both papers ask whether the affine analogue holds for multiplicities $r$ with at least two distinct prime divisors; \cite{BFS} lists it as an open problem. We answer it negatively for all $r$ divisible by $2p$ for some odd prime $p\le59$.
+Frick \cite[\S4]{F17} and Blagojevi\'c, Frick and Sadovek \cite[\S9.1]{BFS} also consider the subcomplex $C_{2r}^{*k}\subset[r]^{*(n+1)}$, $n+1=2k$, where $C_{2r}$ is the cycle on $2r$ vertices and a generator $t$ of $\Z/r$ rotates it by two vertices. Since $C_{2r}^{*k}\cong S^{2k-1}$ is $(n-1)$-connected, continuous maps $C_{2r}^{*k}\to\R^d$ collapse an orbit for prime $r$ and $n\ge(r-1)d$. Both papers ask whether the affine analogue holds for multiplicities $r$ with at least two distinct prime divisors; \cite{BFS} lists it as an open problem. We answer it negatively for all $r$ divisible by $2p$ for some odd prime $p\le59$.
 
 \begin{theorem}\label{thm:main}
 Let $r$ be divisible by $2p$ for some odd prime $p\le59$, $d\ge1$, and $\lceil((r-1)d+1)/2\rceil\le k\le rd/2$ (so $n=2k-1\ge(r-1)d$). There is an affine map $f:C_{2r}^{*k}\to\R^d$ with integer vertex labels that collapses no $\Z/r$-orbit.
@@ -161,7 +161,7 @@ The coefficients were found by a randomised search over seeds with Fourier suppo
 
 
 \section{The cases $r=2p$, $11\le p\le59$, $d=1$, $k=p$}
-Let $p$ be a prime with $11\le p\le59$ and $r=2p$. For $c\in\{1,2,3\}$ and $e\in\{0,1\}$ let $(A_{c,e},\dots,E_{c,e})$ be the integer rows below for that $r$, divided by $10^6$, and define $a_c(j)$ on $\Z_{2r}$ by the formula of the $r=14$ case with $\theta=2\pi q/p$.
+Let $p$ be a prime with $11\le p\le59$ and $r=2p$. For $c\in\{1,2,3\}$ and $e\in\{0,1\}$ let $(A_{c,e},\dots,E_{c,e})$ be the integer rows below for that $r$, divided by $10^6$, and define $a_c(j)$ on $\Z_{2r}$ by the formula of the $r=14$ case with $q=\lfloor j/2\rfloor$ and $\theta=2\pi q/r=\pi q/p$.
 \begin{center}
 \scriptsize
 \begin{longtable}{@{}ccc|rrrrr@{}}
@@ -253,10 +253,10 @@ $r$ & $c$ & $e$ & $A$ & $B$ & $C$ & $D$ & $E$\\\midrule
 Let $r=2p$ with $p$ prime, $11\le p\le59$. Give cycles $1,2,3$ of $C_{2r}^{*p}$ the labels $a_1,a_2,a_3$ above and cycles $4,\dots,p$ the labels $\cos(\pi hj/r)$ for $h=3,\dots,p-1$. The affine map $f:C_{2r}^{*p}\to\R$ collapses no $\Z/r$-orbit.
 \end{theorem}
 \begin{proof}
-Word for word as for Theorem~\ref{thm:fourteen}, with $U=E_1\oplus E_2\oplus L_p$, $H=\{3,\dots,p-1\}$ and the $2(2r)^2$ seed faces whose first edge starts at $0$ or $1$ ($3872$, $5408$, $9248$, $11552$, $16928$, $26912$, $30752$, $43808$, $53792$, $59168$, $70688$, $89888$, $111392$ for $p=11,13,17,19,23,29,31,37,41,43,47,53,59$). The separators are in the files \texttt{cert$r$.json}, and \texttt{verify2p.py} runs the same rigorous check, with the same sign-flip control, for each $r$.
+The proof of Theorem~\ref{thm:fourteen} applies with $U=E_1\oplus E_2\oplus L_p$, $H=\{3,\dots,p-1\}$ and the $2(2r)^2$ seed faces whose first edge starts at $0$ or $1$ ($3872$, $5408$, $9248$, $11552$, $16928$, $26912$, $30752$, $43808$, $53792$, $59168$, $70688$, $89888$, $111392$ for $p=11,13,17,19,23,29,31,37,41,43,47,53,59$). The separators are in the files \texttt{cert$r$.json}, and \texttt{verify2p.py} runs the same rigorous check, with the same sign-flip control, for each $r$.
 \end{proof}
 \begin{remark}
-These seeds lie outside the class of real-leading, uniformly steep seeds, in which every seed has at least two bad faces once $p$ is large. They were found by fitting the six sign-line amplitudes to the zero set of the planar part by a small linear program, over a few-parameter planar family; five of the six planar rows agree with those of the $r=14$ seed for $p\le37$. The certified separation margins lie between $0.23$ and $0.25$ (scaled coefficients) for every $p$. We do not know a single formula that works for every prime $p$: our searches at $p=61,67$ have found no seed so far.
+These seeds lie outside the class of real-leading, uniformly steep seeds, in which every seed has at least two bad faces once $p$ is large. The seeds were found by fitting the six sign-line amplitudes by linear programming over a few-parameter planar family. Across the thirteen certificates, the reported lower bounds on the minimum separation are $0.235$ to $0.249$ in integer-numerator units, with separators normalized by $\|y\|_1=1$. Divide these bounds by $10^6$ for the labels in the theorem. We do not know a formula that works for every prime $p$. Searches at $p=61,67$ have yet to find a seed.
 \end{remark}
 
 \section{The Fourier lift}
@@ -268,7 +268,7 @@ Let $s=2p$ for an odd prime $p\le59$, $r=sm$, $d\ge1$, and $\lceil((r-1)d+1)/2\r
 
 \emph{Seed cycles.} For a seed vertex $v$, $O(v)_{m'}=a_c\big((j+2m')\bmod2s\big)$ depends only on $m'\bmod s$. Hence $c(v)=\iota(c_s(v))$, where $c_s(v)\in W_s$ is the vector of the seed and $\iota:W_s\to W_r$, $x\mapsto(x_{m'\bmod s})_{m'}$, is linear and injective. Its image consists of the vectors whose Fourier support lies in the frequencies divisible by $m$, namely $E_m\oplus E_{2m}\oplus\dots\oplus E_{(s/2-1)m}\oplus L_{r/2}$ (as $r/2=(s/2)m$).
 
-\emph{No zero.} The seed vectors lie in $\iota(W_s)$, which contains no $E_h$ with $m\nmid h$, so by Lemma~\ref{lem:split} it suffices to rule out a collapsed orbit on a maximal face of the seed cycles. There $\sum\lambda_vc(v)=\iota\big(\sum\lambda_vc_s(v)\big)$, and by injectivity of $\iota$ a zero would give $0\in\conv\{c_s(v)\}$ over a maximal face of the base map, contradicting Theorem~\ref{thm:six}, \ref{thm:ten} or~\ref{thm:fourteen}.
+\emph{No zero.} The seed vectors lie in $\iota(W_s)$, which contains no $E_h$ with $m\nmid h$, so by Lemma~\ref{lem:split} it suffices to rule out a collapsed orbit on a maximal face of the seed cycles. There $\sum\lambda_vc(v)=\iota\big(\sum\lambda_vc_s(v)\big)$, and by injectivity of $\iota$ a zero would give $0\in\conv\{c_s(v)\}$ over a maximal face of the base map, contradicting the corresponding base case in Theorem~\ref{thm:six}, \ref{thm:ten}, \ref{thm:fourteen}, or~\ref{thm:twop}.
 
 \emph{Step 2: integer labels.} There are finitely many maximal faces, and each $\conv\{D(v):v\in\sigma\}$ is compact and misses $0$. Since $D$ depends linearly on the labels, a sufficiently fine rational approximation of the labels keeps every hull away from $0$; clearing denominators gives integer labels (scaling does not affect collapse).
 
@@ -284,11 +284,11 @@ For every $r\ge2$ and $d\ge1$, every affine map $C_{2r}^{*k}\to\R^d$ collapses a
 \end{remark}
 
 \begin{remark}[Other multiplicities]
-Let $C_{2s}^{*k_0}\to\R$ be a scalar seed with $k_0\ge\lceil s/2\rceil$ and no collapsed $\Z/s$-orbit. For any multiple $r=ms$, repeat the seed labels modulo $2s$ and add one cosine cycle for each $1\le h<r/2$ with $m\nmid h$. Repetition embeds $W_s$ into $W_r$ on the frequencies divisible by $m$, and each added cycle occupies its own complementary Fourier plane, so the proof of Theorem~\ref{thm:lift} applies. The resulting number of cycles is $k_0+\lfloor(r-1)/2\rfloor-\lfloor(s-1)/2\rfloor\ge\lceil r/2\rceil$. (When $s$ is odd and $m$ is even, the sign line $L_{r/2}$ is unused, which does no harm. For odd $r$, $W_r$ is the direct sum of the planes $E_h$ for $1\le h<r/2$, and the proof of Lemma~\ref{lem:split} applies verbatim.) The lift therefore gives a scalar counterexample at the dimension threshold for every multiple $r$ of $s$. Seeds at $r=2p$ for primes $p\ge11$ and at $r=pq$ for distinct odd primes would settle the affine question in the negative for every $r$ with two distinct prime divisors. We do not have such seeds.
+Let $C_{2s}^{*k_0}\to\R$ be a scalar seed with $k_0\ge\lceil s/2\rceil$ and no collapsed $\Z/s$-orbit. For any multiple $r=ms$, repeat the seed labels modulo $2s$ and add one cosine cycle for each $1\le h<r/2$ with $m\nmid h$. Repetition embeds $W_s$ into $W_r$ on the frequencies divisible by $m$, and each added cycle occupies its own complementary Fourier plane, so the proof of Theorem~\ref{thm:lift} applies. The resulting number of cycles is $k_0+\lfloor(r-1)/2\rfloor-\lfloor(s-1)/2\rfloor\ge\lceil r/2\rceil$. (When $s$ is odd and $m$ is even, the sign line $L_{r/2}$ is unused, which does no harm. For odd $r$, $W_r$ is the direct sum of the planes $E_h$ for $1\le h<r/2$, and the proof of Lemma~\ref{lem:split} applies verbatim.) The lift therefore gives a scalar counterexample at the dimension threshold for every multiple $r$ of $s$. Seeds at $r=2p$ for primes $p\ge61$, together with seeds at $r=pq$ for distinct odd primes, would settle the affine question in the negative for every $r$ with two distinct prime divisors. We do not have seeds for these remaining cases.
 \end{remark}
 
 \begin{question}
-Let $r$ have at least two distinct prime divisors and be divisible by no $2p$ with $p\le59$ prime (for instance $r=122$ or $r=15$). Does every affine map $C_{2r}^{*k}\to\R^d$ with $2k-1\ge(r-1)d$ collapse a $\Z/r$-orbit? For $r=6$, $d=1$, what happens at $k=4,5$?
+Let $r$ have at least two distinct prime divisors and be divisible by no $2p$ with $p\le59$ an odd prime (for instance $r=122$ or $r=15$). Does every affine map $C_{2r}^{*k}\to\R^d$ with $2k-1\ge(r-1)d$ collapse a $\Z/r$-orbit? For $r=6$, $d=1$, what happens at $k=4,5$?
 \end{question}
 
 \subsection*{Acknowledgements}
