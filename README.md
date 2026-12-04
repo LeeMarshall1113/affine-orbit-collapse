@@ -15,12 +15,13 @@ that collapses no Z/r-orbit. So the affine analogue fails for all r divisible by
 The base cases are explicit: r = 6, d = 1, k = 3 (36 small integers), r = 10, d = 1, k = 5
 (100 integers, |label| ≤ 100) and r = 14, d = 1, k = 7 (three seed cycles given by 30 integer
 Fourier coefficients, plus four cosine cycles). The general case follows from a Fourier lift and a
-coordinate join. The cases r = 2p for primes p ≥ 11 and r = pq for distinct odd primes (for
-example r = 22 and r = 15) are left unresolved by this construction.
+coordinate join. The cases r = 2p for 11 ≤ p ≤ 43 use three seed cycles of the same shape as
+r = 14. The cases r = 2p for primes p ≥ 47 and r = pq for distinct odd primes (for example
+r = 94 and r = 15) are left unresolved.
 
 ## Files
 
-- `paper.tex`, `paper.pdf`: the note (5 pages).
+- `paper.tex`, `paper.pdf`: the note (7 pages).
 - `verify.py`: exact check of the r = 6 base case. Pure Python, no dependencies, under a second.
 - `verify2p.py` and `cert22.json` … `cert86.json`: the same rigorous check for the r = 2p seeds, 11 ≤ p ≤ 43 prime (three seed cycles each; cosine cycles h = 3..p-1). Run `python verify2p.py` (about 10 s).
 - `verify14.py`, `cert14.json`: rigorous check of the r = 14 seed. Pure Python, no
