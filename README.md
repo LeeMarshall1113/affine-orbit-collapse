@@ -1,6 +1,6 @@
 # Affine maps on joins of cycles that collapse no orbit
 
-Lee Marshall, December 2026.
+AI-generated, directed and checked by Lee. December 2026.
 
 Let Z/r act on the cycle C_{2r} by rotating it through two vertices. Frick
 ([arXiv:1702.05466](https://arxiv.org/abs/1702.05466), §4) and Blagojević, Frick and Sadovek
