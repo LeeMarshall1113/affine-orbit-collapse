@@ -19,8 +19,10 @@ coordinate join. The cases r = 2p for 11 ≤ p ≤ 61 use three seed cycles of t
 r = 14. The cases r = 2p for primes p ≥ 67 and r = pq for distinct odd primes (for example
 r = 134 and r = 15) are left unresolved.
 
-Two further sections record partial results. For odd r, a two-plane covering bound is proved in a
-restricted (monotone) model; the full covering inequality is posed as a question. For r = 2p, seeds of
+Two further sections record partial results. For odd r, any non-collapsing pair of cycles in two
+Fourier planes has face cones covering those planes (N >= 1), so three cycles sharing two Fourier planes
+always collapse; a quantitative two-plane covering bound is proved in a restricted (monotone) model, and
+the full covering inequality is posed as a question. For r = 2p, seeds of
 the real-leading steep class are shown to fail for all large p, which is why the certified seeds lie
 outside that class.
 

@@ -1,0 +1,113 @@
+% v3_section.tex -- drop-in subsection for sec_odd.tex (affine-orbit-collapse, branch v3).
+% Source: weight-space-lab/orbit-collapse/cover15/RESULT.md (Theorem A, Cor. B-D),
+% rewritten after referee/REFEREE.md (SOUND-WITH-FIXES).  Claim tags in comments:
+% [P] proved here, [S] cited result whose hypotheses were checked as noted, or heuristic.
+% Needs no preamble change: the corollary environment is defined below if absent.
+\ifdefined\corollary\else\newtheorem{corollary}[theorem]{Corollary}\fi
+
+\subsection{Two planes without a model: the closed cones cover}\label{ss:cover}
+The bounds above concern the monotone model. Here we drop the model and prove the weakest covering statement, $N\ge1$, for arbitrary pairs of cycles with vectors in $E_a\oplus E_b$ and every regular ray. The proof is topological. A ray that is missed by every face cone makes the two radially projected polygons a split link in $S^3$ (Lemma~\ref{lem:star}), and a split link whose two components are each invariant under a fixed-point-free periodic isometry of $S^3$ does not exist (Lemma~\ref{lem:nonsplit}). Three consequences for collapse follow (Corollaries~\ref{cor:three} and~\ref{cor:peel}).
+
+Throughout this subsection $r\ge3$, $1\le a<b<r/2$, $T=\operatorname{diag}(\zeta^a,\zeta^b)$, and $G_1,G_2$ are the closed polygons of two cycles with vectors in $E_a\oplus E_b$, as in~\eqref{eq:hit}. For a maximal face $s$ of the join of the two cycles (one edge of each) we call $K_s=\R_{\ge0}\{c(v):v\in s\}$ its \emph{closed face cone}. A vector $y\ne0$ lies in $K_s$ iff \eqref{eq:hit} has a solution with $\tau,\sigma$ on the two edges of $s$ and $\lambda\in[0,1]$. We call the pair \emph{non-collapsing} if $0\notin[G_1(\tau),G_2(\sigma)]$ for all $\tau,\sigma$; by Lemma~\ref{lem:face} this says exactly that no maximal face of the join of the two cycles carries a collapsed orbit. In particular $G_1,G_2$ never vanish.
+
+\begin{theorem}\label{thm:cover}
+For every non-collapsing pair, the closed face cones $K_s$ cover $E_a\oplus E_b$. Consequently $N(y)\ge1$ for every regular $y$.
+\end{theorem}
+% [P], modulo the two cited theorems in Lemma lem:nonsplit (Illman; Dunwoody Thm 3.1), whose hypotheses are checked there.
+
+Write $\hat x=x/|x|\in S^3$ for $x\ne0$, and put
+\[
+\alpha=\{\hat G_2(\sigma):\sigma\in\R/\Z\},\qquad \beta=\{-\hat G_1(\tau):\tau\in\R/\Z\}.
+\]
+The radial projection of a segment that misses $0$ is a great-circle arc of length less than $\pi$, so $\alpha$ and $\beta$ are compact, connected, finite unions of great-circle arcs. Since $T$ is linear and unitary and commutes with $-1$, the relation $G_i(\tau+1/r)=TG_i(\tau)$ gives $T\alpha=\alpha$ and $T\beta=\beta$. The pair is non-collapsing iff $\alpha\cap\beta=\emptyset$: indeed $\hat G_2(\sigma)=-\hat G_1(\tau)$ iff $0\in[G_1(\tau),G_2(\sigma)]$.
+
+\begin{lemma}[Chord criterion]\label{lem:chord}
+Let the pair be non-collapsing, let $y\ne0$ lie in no closed face cone, and put $p=\hat y$. Then
+\textup{(i)} $p\notin\alpha$ and $-p\notin\beta$;
+\textup{(ii)} if $x\in\beta$ with $x\ne p$, then no point of $\alpha$ lies on the minimal geodesic arc from $p$ to $x$.
+\end{lemma}
+% [P]
+\begin{proof}
+(i) If $\hat G_2(\sigma)=p$, then $y\in\R_{>0}G_2(\sigma)$, a solution of~\eqref{eq:hit} with $\lambda=1$. If $-\hat G_1(\tau)=-p$, then $y\in\R_{>0}G_1(\tau)$, a solution with $\lambda=0$.
+(ii) Let $x=-\hat G_1(\tau)$. By (i), $x\ne-p$, so the minimal arc from $p$ to $x$ is unique. Its endpoint $x$ is not in $\alpha$, because $\alpha\cap\beta=\emptyset$, and its endpoint $p$ is not in $\alpha$ by (i). A point $q$ in the open arc is $q=c_1p+c_2x$ with $c_1,c_2>0$, because $p$ and $x$ are not antipodal. If $q=\hat G_2(\sigma)$, then
+\[
+c_1\frac{y}{|y|}=\frac{G_2(\sigma)}{|G_2(\sigma)|}+c_2\frac{G_1(\tau)}{|G_1(\tau)|},
+\]
+so $y$ is a positive combination of $G_1(\tau)$ and $G_2(\sigma)$, a solution of~\eqref{eq:hit} with $\lambda\in(0,1)$. Each case contradicts the hypothesis on $y$.
+\end{proof}
+
+\begin{lemma}[A star-shaped splitting sphere]\label{lem:star}
+In the situation of Lemma~\ref{lem:chord}, assume also $p\notin\beta$ and $-p\notin\alpha$. Then there is a smooth embedded $2$-sphere $\Sigma\subset S^3\setminus(\alpha\cup\beta)$ such that $\beta$ and $\alpha$ lie in different components of $S^3\setminus\Sigma$.
+\end{lemma}
+% [P]  (This replaces the isotopy-and-rounding argument of the first draft; it works on the polygons directly.)
+\begin{proof}
+Let $S_p$ be the unit sphere of the tangent space $p^\perp$, and let $\Psi:S_p\times(0,\pi)\to S^3\setminus\{\pm p\}$, $\Psi(u,s)=\cos s\,p+\sin s\,u$. This is a diffeomorphism, and for $d\in(0,\pi)$ the minimal arc from $p$ to $\Psi(u,d)$ is $\{p\}\cup\Psi(\{u\}\times(0,d])$. By Lemma~\ref{lem:chord}(i) and the extra assumption, $\alpha$ and $\beta$ avoid $\pm p$, so $A=\Psi^{-1}(\alpha)$ and $B=\Psi^{-1}(\beta)$ are compact and lie in $S_p\times[\delta,\pi-\delta]$ for some $\delta>0$. By Lemma~\ref{lem:chord}(ii) and $\alpha\cap\beta=\emptyset$: if $(u,s)\in A$ and $(u,d)\in B$, then $s>d$. Put
+\[
+U(u)=\max\big(\{\delta/2\}\cup\{d:(u,d)\in B\}\big),\qquad L(u)=\min\big(\{\pi-\delta/2\}\cup\{s:(u,s)\in A\}\big).
+\]
+Because $A$ and $B$ are compact, $U$ is upper semicontinuous and $L$ is lower semicontinuous, and $U<L$ everywhere. For each $u_0\in S_p$ pick $c$ with $U(u_0)<c<L(u_0)$; then $\{u:U(u)<c<L(u)\}$ is an open neighbourhood of $u_0$. Cover $S_p$ by finitely many such sets $V_i$ with constants $c_i$, and let $(\phi_i)$ be a smooth partition of unity subordinate to $(V_i)$. Then $f=\sum_i\phi_ic_i$ is smooth, and $U<f<L$, since every $c_i$ with $\phi_i(u)>0$ lies in $(U(u),L(u))$. Put $\Sigma=\Psi(\{(u,f(u))\})$. It is a smooth embedded $2$-sphere. The sets $\{p\}\cup\Psi(\{s<f(u)\})$ and $\{-p\}\cup\Psi(\{s>f(u)\})$ are the two components of its complement; the first contains $\beta$, because $d\le U(u)<f(u)$ on $B$, and the second contains $\alpha$, because $s\ge L(u)>f(u)$ on $A$.
+\end{proof}
+
+\begin{lemma}[Invariant components do not split]\label{lem:nonsplit}
+Let $\mathcal A,\mathcal B\subset S^3$ be disjoint nonempty compact connected sets, each a finite union of great-circle arcs, and let $\Gamma$ be a finite group of isometries of $S^3$ with $g\mathcal A=\mathcal A$ and $g\mathcal B=\mathcal B$ for all $g\in\Gamma$. Suppose some $T\in\Gamma$ has no fixed point in $S^3$. Then no $2$-sphere $\Sigma\subset S^3\setminus(\mathcal A\cup\mathcal B)$ that is smooth (or PL) separates $\mathcal A$ from $\mathcal B$.
+\end{lemma}
+% [P] modulo [Ill00] (theorem number not re-read: [S]) and [Dun, Thm 3.1] (statement read and hypotheses checked: see Remark rem:coverhyp).
+\begin{proof}
+Let $X=\mathcal A\cup\mathcal B$ and $M=S^3\setminus X$. Then $M$ is an open $3$-manifold, connected by Alexander duality ($\tilde H_0(M)\cong\check H^2(X)=0$, since $X$ is a finite graph), and $\Gamma$ acts on it smoothly. By Illman's theorem~\cite{Ill00} (a finite group acts properly, and compactness is not needed there) $M$ has a smooth triangulation $K$ on which $\Gamma$ acts simplicially. Replacing $K$ by its second barycentric subdivision, $\Gamma\backslash K$ is a simplicial complex~\cite[\S3]{Dun}, and every $g\in\Gamma$ that maps a simplex of $K$ onto itself fixes it pointwise, since $g$ preserves the barycentric vertices together with the dimensions of the faces they come from. So the stabiliser of a $3$-simplex $\Delta$ fixes $\Delta$ pointwise. It is then an orthogonal map of $\R^4$ fixing a subset of $S^3$ with nonempty interior, which spans $\R^4$, hence the identity. So $M$, $K$ and $\Gamma$ satisfy the hypotheses of~\cite[\S3]{Dun}; compactness of $M$ is not required there (see the end of the proof of~\cite[Thm.~3.1]{Dun}).
+
+Call a $2$-sphere $S\subset M$ \emph{separating} if $\mathcal A$ and $\mathcal B$ lie in different components of $S^3\setminus S$. A separating sphere does not bound a $3$-ball in $M$: if $S=\partial D$ with $D\subset M$ a ball, then the interior of $D$ is open, connected, and closed in $S^3\setminus S$, so it is a component of $S^3\setminus S$, and it contains $\mathcal A$ or $\mathcal B$, contradicting $D\subset M$.
+
+Suppose $\Sigma$ is a separating sphere. It is compact, locally flat, and at distance $\varepsilon_0>0$ from $X$. By the approximation theorem for tame surfaces~\cite{Bing,Moise} there is a homeomorphism $h$ of $S^3$ that moves points less than $\varepsilon_0/2$ and is the identity outside the $\varepsilon_0/2$-neighbourhood of $\Sigma$, such that $h\Sigma$ is a polyhedral surface in a subdivision of $K$. A further small move of its vertices inside $M$ makes $h\Sigma$ meet the $1$-skeleton of $K$ in finitely many points. Since $h$ fixes $X$ pointwise, $h\Sigma$ is still separating. So $M$ contains an embedded $2$-sphere, in the general position of~\cite[\S2]{Dun}, that does not bound a $3$-ball. By~\cite[Thm.~3.1]{Dun} there is an embedded $2$-sphere $U\subset M$ that does not bound a $3$-ball in $M$ and satisfies $gU=U$ or $gU\cap U=\emptyset$ for every $g\in\Gamma$.
+
+$U$ is a PL $2$-sphere in a subdivision of $K$ and $M$ is orientable, so a regular neighbourhood of $U$ is a product $U\times[-1,1]$; thus $U$ is bicollared in $S^3$, and by the generalised Schoenflies theorem~\cite{Br} the closures of the two components of $S^3\setminus U$ are $3$-balls. Each component meets $X$, since otherwise its closure would be a $3$-ball in $M$ bounded by $U$. As $\mathcal A$ and $\mathcal B$ are connected and disjoint from $U$, $U$ is separating. So is every $gU$, since $g$ is a homeomorphism preserving $\mathcal A$ and $\mathcal B$. Let $V(g)$ be the component of $S^3\setminus gU$ containing $\mathcal A$, $W(g)$ the one containing $\mathcal B$, and $\bar V(g)=V(g)\cup gU$ the closed ball.
+
+The balls $\bar V(g)$ are totally ordered by inclusion. Take $g,h\in\Gamma$ with $gU\ne hU$, so $gU\cap hU=\emptyset$ (apply the dichotomy to $g^{-1}h$). The sphere $hU$ is connected, so it lies in $V(g)$ or in $W(g)$. If $hU\subset V(g)$, then $W(g)$ is connected, misses $hU$ and contains $\mathcal B$, so $W(g)\subset W(h)$, and $\bar V(h)=S^3\setminus W(h)\subset S^3\setminus W(g)=\bar V(g)$. If $hU\subset W(g)$, the same argument with $V(g)$ gives $\bar V(g)\subset\bar V(h)$.
+
+Since $T$ preserves $\mathcal A$, $T\bar V(g)=\bar V(Tg)$. So $T$ permutes the finite chain $\{\bar V(g):g\in\Gamma\}$ and preserves inclusion. An inclusion-preserving bijection of a finite chain is the identity, so $T\bar V(1)=\bar V(1)$. By Brouwer's theorem $T$ has a fixed point in the ball $\bar V(1)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+$T$ has no fixed point on $S^3$: $Tx=x$ forces $(\zeta^a-1)x_a=0=(\zeta^b-1)x_b$, and $\zeta^a,\zeta^b\ne1$ because $0<a<b<r$. Suppose some $y_0\ne0$ lies in no closed face cone. There are finitely many cones and each is closed, so every $y$ near $y_0$ lies in no closed face cone. The set $\beta\cup(-\alpha)$ is a finite union of arcs, so we may choose such a $y$ with $\hat y\notin\beta\cup(-\alpha)$. Lemma~\ref{lem:star} gives a smooth sphere in $S^3\setminus(\alpha\cup\beta)$ separating $\alpha$ from $\beta$, which Lemma~\ref{lem:nonsplit}, with $\Gamma=\langle T\rangle$, $\mathcal A=\alpha$ and $\mathcal B=\beta$, rules out. So the closed face cones cover $E_a\oplus E_b$.
+
+If $y$ is regular, it lies in some $K_s$, so \eqref{eq:hit} has a solution with $\lambda\in[0,1]$. Regularity excludes $\lambda\in\{0,1\}$, so the solution is a hit and $N(y)\ge1$.
+\end{proof}
+
+\begin{remark}[Hypotheses of the cited theorems]\label{rem:coverhyp}
+The group $\langle T\rangle$ need not act freely on $S^3$, and in the cases of interest it does not: at $(r;a,b)=(15;3,5)$, $T^5$ fixes the great circle $E_3\cap S^3$ and $T^3$ fixes $E_5\cap S^3$, and similarly at $(15;5,6)$. So the version of the equivariant sphere theorem used must allow fixed points. Dunwoody's Theorem~3.1~\cite{Dun} does: it assumes only a connected $3$-manifold, compact or not, with a triangulation on which the group acts simplicially with quotient a simplicial complex and with trivial stabilisers of $3$-simplices, and it concludes that if some embedded $2$-sphere in general position does not bound a $3$-ball, then one such sphere $U$ has $gU=U$ or $gU\cap U=\emptyset$ for every $g$. Freeness, finiteness of the group and compactness are not assumed. We apply it to the open complement $M=S^3\setminus(\alpha\cup\beta)$, so no boundary hypothesis arises. The analytic original is due to Meeks, Simon and Yau~\cite{MSY}, following Meeks and Yau~\cite{MY}; as usually quoted, the Meeks--Yau statement is for closed manifolds, which is why we cite Dunwoody's form. The proof of Lemma~\ref{lem:nonsplit} uses only that the single element $T$ is fixed-point free; the fixed circles of its powers play no role.
+\end{remark}
+% [S] for the attribution sentence about Meeks-Yau (closed case as quoted by Chen-Tshishiku, arXiv:2204.04820, Thm 3.1); not re-read in MY80 itself.
+
+\begin{remark}\label{rem:coverscope}
+The proof uses about $G_1,G_2$ only that their radial projections are connected, $T$-invariant finite unions of arcs, and the join structure of~\eqref{eq:hit}. It does not use embeddedness of $\alpha$ or $\beta$, the windings, the chamber, or the value of $r$. It is qualitative: a sphere separating $\alpha$ from $\beta$ exists or not according to the link type, whereas the floors $N\ge ab$ seen numerically depend on the viewpoint $\hat y$. We do not know how to extract a quantitative bound from it. Since $N=P+M$ and $\Delta=P-M$, we always have $N\ge|\Delta|$ and $N\equiv\Delta\pmod2$, so Theorem~\ref{thm:cover} adds information only in the chamber $\Delta=0$. Under the congruence $\Delta\equiv ab\pmod r$ (Lemma~\ref{lem:normal} in the monotone model) that chamber requires $r\mid ab$, as for $(15;3,5)$ and $(15;5,6)$.
+\end{remark}
+% [P] for the first and last sentences; the congruence for general (non-monotone) pairs is used here only as a pointer, not claimed.
+
+\begin{corollary}\label{cor:Dzero}
+For a non-collapsing pair and a regular $y$ with $\Delta=0$, $P(y)=M(y)\ge1$ and $N(y)\ge2$.
+\end{corollary}
+% [P]
+\begin{proof}
+$P=M$ and $P+M=N\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+Let three cycles have all their vectors $c(v)$ in $E_a\oplus E_b$. Then some maximal face $s$ of their join has $0\in\conv\{c(v):v\in s\}$. Consequently, every affine map $f:C_{2r}^{*k}\to\R$ in which three of the $k$ cycles have all their vectors in one sum $E_a\oplus E_b$ collapses an orbit.
+\end{corollary}
+% [P]
+\begin{proof}
+Call the cycles $C_1,C_2,C_3$. If the pair $(C_1,C_2)$ is collapsing, then $0\in\conv\{c(v):v\in s'\}$ for a maximal face $s'$ of $C_1*C_2$, and $s'$ extends to a maximal face of the triple join. Otherwise, by Theorem~\ref{thm:cover}, for a vertex $w$ of $C_3$ we have $-c(w)=\sum_{v\in s'}\mu_vc(v)$ with $\mu_v\ge0$ for some maximal face $s'$ of $C_1*C_2$ (if $c(w)=0$ there is nothing to prove). Dividing $c(w)+\sum\mu_vc(v)=0$ by $1+\sum\mu_v$ puts $0$ in $\conv\{c(v):v\in s'\cup\{w\}\}$, and $s'\cup\{w\}$ lies in a maximal face of the triple join. For the second claim, that face lies in a maximal face of $C_{2r}^{*k}$; apply Lemma~\ref{lem:face}.
+\end{proof}
+The argument uses only that the three vertex sequences satisfy $c(tv)=Tc(v)$ in $E_a\oplus E_b$, so the first statement holds for any three such sequences, whether or not they are the vectors of a labelling. We use this form below.
+
+\begin{corollary}\label{cor:peel}
+Let $r$ be odd, $m=(r-1)/2\ge2$, $k=m+1$ and $d=1$. Suppose that for a set $H\subset\{1,\dots,m\}$ of size $m-2$ there are distinct cycles $Z_h$, $h\in H$, with all vectors of $Z_h$ in $E_h$. Then $f$ collapses an orbit, whatever the remaining three cycles are. In particular, at $r=15$, $k=8$, every labelling with five such cycles in five distinct planes collapses an orbit, whatever the two remaining planes are.
+\end{corollary}
+% [P]
+\begin{proof}
+Let $\{a,b\}=\{1,\dots,m\}\setminus H$, let $C_1,C_2,C_3$ be the other three cycles, and let $\pi:W_r\to E_a\oplus E_b$ be the orthogonal projection. If some edge of some $Z_h$ has $0$ in the convex hull of its two vectors, Lemma~\ref{lem:face} gives a collapse. Otherwise the polygon of $Z_h$ in $E_h\cong\mathbb C$ misses $0$ and satisfies $Z(\tau+1/r)=\zeta^hZ(\tau)$, so its winding number is $\equiv h\not\equiv0\pmod r$; a closed curve with nonzero winding about $0$ meets every ray from $0$. Since $\pi$ commutes with the action, the sequences $\pi c(v)$, $v\in C_i$, satisfy the hypothesis of the remark after Corollary~\ref{cor:three}. So there are a maximal face $s$ of $C_1*C_2*C_3$ and $\mu_v\ge0$ with $\sum_{v\in s}\mu_v=1$ and $\sum_{v\in s}\mu_v\pi c(v)=0$. Then $w=\sum_{v\in s}\mu_vc(v)$ lies in $\bigoplus_{h\in H}E_h$. For each $h\in H$ choose an edge $e_h$ of $Z_h$, a point $q_h$ in the convex hull of its two vectors, and $\nu_h\ge0$ with $\nu_hq_h=-w_h$. Then $w+\sum_h\nu_hq_h=0$ is a nonnegative combination, of total weight at least $1$, of the vectors of the maximal face $s\cup\bigcup_he_h$ of $C_{2r}^{*k}$. Normalising and applying Lemma~\ref{lem:face} gives a collapse.
+\end{proof}
+
+\begin{remark}\label{rem:coverlimits}
+For $r=5$ we have $m=2$ and $H=\emptyset$, and Corollary~\ref{cor:three} says that every affine map $C_{10}^{*3}\to\R$ collapses an orbit, which also follows from the prime case~\cite[\S4]{F17}. For $m=2$, Theorem~\ref{thm:cover} gives the covering hypothesis of Remark~\ref{rem:oddcond} for every labelling whose two-cycle join collapses no orbit, which is all that the argument there uses; for $m\ge3$ that hypothesis remains open, and the method does not extend directly, because for $s\ge3$ planes the analogue of $\alpha$ is the image of a $(2s-3)$-dimensional join in $S^{2s-1}$ rather than a curve in $S^3$. Corollary~\ref{cor:peel} does not settle $r=15$, $k=8$: labellings with $m-2$ cycles in single planes form a set of measure zero, while non-collapse is an open condition, so a counterexample, if one exists, may be taken generic, with no such cycle.
+\end{remark}
+% [P] first sentence; [S] for "does not extend directly" (heuristic).
